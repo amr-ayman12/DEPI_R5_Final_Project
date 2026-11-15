@@ -1,0 +1,22 @@
+[2026-11-15T12:24:01.851+0000] {manager.py:483} INFO - Processing files using up to 2 processes at a time 
+[2026-11-15T12:24:01.853+0000] {manager.py:484} INFO - Process each file at most once every 30 seconds
+[2026-11-15T12:24:01.855+0000] {manager.py:485} INFO - Checking for new files in /opt/project/dags every 300 seconds
+[2026-11-15T12:24:01.858+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-11-15T12:24:01.863+0000] {manager.py:824} INFO - There are 0 files in /opt/project/dags
+[2026-11-15T12:25:33.080+0000] {manager.py:465} INFO - Exiting gracefully upon receiving signal 15
+[2026-11-15T12:27:23.468+0000] {manager.py:483} INFO - Processing files using up to 2 processes at a time 
+[2026-11-15T12:27:23.469+0000] {manager.py:484} INFO - Process each file at most once every 30 seconds
+[2026-11-15T12:27:23.472+0000] {manager.py:485} INFO - Checking for new files in /opt/project/dags every 300 seconds
+[2026-11-15T12:27:23.474+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-11-15T12:27:23.476+0000] {manager.py:824} INFO - There are 0 files in /opt/project/dags
+[2026-11-15T12:30:46.350+0000] {manager.py:465} INFO - Exiting gracefully upon receiving signal 15
+[2026-11-15T12:33:18.663+0000] {manager.py:483} INFO - Processing files using up to 2 processes at a time 
+[2026-11-15T12:33:18.665+0000] {manager.py:484} INFO - Process each file at most once every 30 seconds
+[2026-11-15T12:33:18.668+0000] {manager.py:485} INFO - Checking for new files in /opt/project/dags every 300 seconds
+[2026-11-15T12:33:18.669+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-11-15T12:33:18.671+0000] {manager.py:824} INFO - There are 0 files in /opt/project/dags
+[2026-11-15T12:38:18.726+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-11-15T12:38:18.753+0000] {manager.py:824} INFO - There are 0 files in /opt/project/dags
+[2026-11-15T12:43:19.376+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-11-15T12:43:19.401+0000] {manager.py:824} INFO - There are 0 files in /opt/project/dags
+[2026-11-15T12:48:03.324+0000] {manager.py:465} INFO - Exiting gracefully upon receiving signal 15

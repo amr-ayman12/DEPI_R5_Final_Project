@@ -1,0 +1,4 @@
+pandas==2.1.4
+pyarrow==14.0.2
+numpy==1.26.4
+# Person 4 adds torch / transformers here later (then rebuild both images)

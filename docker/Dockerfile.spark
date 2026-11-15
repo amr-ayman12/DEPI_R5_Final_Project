@@ -1,0 +1,9 @@
+# Spark 3.5.3 (Ubuntu 22.04 => Python 3.10, same as the Airflow image)
+FROM apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+
+USER root
+COPY requirements.txt /tmp/requirements.txt
+RUN pip3 install --no-cache-dir -r /tmp/requirements.txt
+
+# PostgreSQL JDBC driver (read source DB / write marts)
+ADD --chmod=644 https://jdbc.postgresql.org/download/postgresql-42.7.4.jar /opt/spark/jars/postgresql-42.7.4.jar
