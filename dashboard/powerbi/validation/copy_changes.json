@@ -1,0 +1,18 @@
+{
+  "removed_note_visuals": 12,
+  "updated_visuals": 62,
+  "semantic_model_changed": false,
+  "data_filters_changed": false,
+  "display_queries_updated": [
+    "guide",
+    "pendingnotice",
+    "checks"
+  ],
+  "examples": {
+    "Customer voice, at a glance": "Magazine reviews",
+    "Data quality & lineage": "Data quality",
+    "Model processing status": "Analysis status"
+  },
+  "saved_pbix_verified": true,
+  "repeated_notes_absent_on_all_pages": true
+}

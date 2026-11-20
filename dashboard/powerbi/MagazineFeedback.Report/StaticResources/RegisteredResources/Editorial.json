@@ -1,0 +1,31 @@
+{
+  "name": "Magazine Editorial",
+  "dataColors": [
+    "#157F86",
+    "#E6AA45",
+    "#E56B6F",
+    "#4D6C9D",
+    "#6C65A5",
+    "#92B8AD"
+  ],
+  "background": "#F3F5F9",
+  "foreground": "#13243B",
+  "tableAccent": "#157F86",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#13243B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#52647A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 30,
+      "color": "#13243B"
+    }
+  }
+}

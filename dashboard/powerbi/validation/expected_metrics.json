@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "raw": 71497,
+    "malformed_record": 1,
+    "duplicates": 575,
+    "empty_text": 1,
+    "clean": 70920,
+    "rejected": 2
+  },
+  "products": 3391,
+  "reviewed_products": 3391,
+  "average_rating": 4.03716864072194,
+  "verified_share": 0.815975747320925,
+  "favorable_share": 0.7388042865200226,
+  "ratings": {
+    "4": 8125,
+    "5": 44271,
+    "1": 9594,
+    "2": 3923,
+    "3": 5007
+  },
+  "first_date": "2001-10-26",
+  "last_date": "2023-08-15",
+  "ai_scored": 0,
+  "ai_pending": 70920,
+  "dq_passed": 6,
+  "data_mode": "local preview; no model sentiment generated"
+}

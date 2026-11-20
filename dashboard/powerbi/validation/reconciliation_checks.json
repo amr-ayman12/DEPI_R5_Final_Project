@@ -1,0 +1,21 @@
+{
+  "overall_metrics_matched": 18,
+  "grouped_filter_checks": [
+    {
+      "query": "live_years.json",
+      "rows_checked": 23,
+      "nonempty_groups": 23
+    },
+    {
+      "query": "live_publishers.json",
+      "rows_checked": 1259,
+      "nonempty_groups": 1259
+    },
+    {
+      "query": "live_year_publishers.json",
+      "rows_checked": 28957,
+      "nonempty_groups": 6872
+    }
+  ],
+  "result": "PASS"
+}

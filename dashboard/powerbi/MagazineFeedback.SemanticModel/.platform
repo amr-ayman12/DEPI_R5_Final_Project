@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "MagazineFeedback"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ae2b5c6f-07c3-4780-91a7-f5345015595c"
+  }
+}

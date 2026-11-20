@@ -1,0 +1,9 @@
+**/.pbi/
+tools/vendor/
+tools/__pycache__/
+*.pbix
+!MagazineFeedback.pbix
+data/
+backups/
+validation/live_*.json
+validation/copy_*.txt

@@ -1,0 +1,1554 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Reviews\",\"Products\",\"Dates\",\"Quality\",\"Build\",\"Outcomes\",\"DataFolder\",\"SourceMode\",\"PostgresServer\",\"PostgresDatabase\",\"ReviewSource\",\"ProductSource\",\"DQSource\",\"BuildSource\",\"OutcomeSource\",\"CalendarSource\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "cultures": [
+      {
+        "name": "en-US",
+        "linguisticMetadata": {
+          "content": {
+            "Entities": {
+              "reviews.acceptance_rate": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Acceptance Rate"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Accepted / raw records": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.accepted_records": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Accepted Records"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Accepted reviews": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.average_confidence": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Average Confidence"
+                  }
+                },
+                "State": "Generated"
+              },
+              "reviews.average_rating": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Average Rating"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Average rating / 5": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.confidence_label": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Confidence Label"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Average model confidence": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.duplicate_records": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Duplicate Records"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Duplicates removed": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.failed_reviews": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Failed Reviews"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Inference failures": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.favorable_share": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Favorable Share"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "4-5 star share": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.helpful_votes": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Helpful Votes"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Helpful votes": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.model_coverage": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Model Coverage"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Model coverage": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.negative_share": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Negative Share"
+                  }
+                },
+                "State": "Generated"
+              },
+              "reviews.negative_share_label": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Negative Share Label"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Negative / scored reviews": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.passed_checks": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Passed Checks"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Checks passed": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.pending_reviews": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Pending Reviews"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Awaiting model": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.positive_share": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Positive Share"
+                  }
+                },
+                "State": "Generated"
+              },
+              "reviews.positive_share_label": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Positive Share Label"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Positive / scored reviews": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.raw_records": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Raw Records"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Raw source records": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.reconciliation_delta": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Reconciliation Delta"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Reconciliation delta": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.rejected_records": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Rejected Records"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Rejected records": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.reviewed_products": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Reviewed Products"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Reviewed magazines": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.reviews": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Reviews"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Accepted reviews": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  },
+                  {
+                    "Selected reviews": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.scored_reviews": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Scored Reviews"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Successfully scored": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.unfavorable_share": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Unfavorable Share"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "1-2 star share": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "reviews.verified_share": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Reviews",
+                    "ConceptualProperty": "Verified Share"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Verified purchases": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              }
+            },
+            "Language": "en-US",
+            "Version": "2.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:\\feedback-pipeline\\dashboard\\powerbi\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "4f7be43d-399f-4e64-9d41-b3be1abbf179"
+      },
+      {
+        "name": "SourceMode",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"Local\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "c1a7c9f7-0d77-40be-b339-2f9862967a12"
+      },
+      {
+        "name": "PostgresServer",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"localhost:5432\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "c1f0eba4-acdd-47d3-9e9c-dff0d9d55881"
+      },
+      {
+        "name": "PostgresDatabase",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"feedback\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "dea47c57-881b-4855-a682-1eecb051c7c5"
+      },
+      {
+        "name": "ReviewSource",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = if SourceMode = \"PostgreSQL\" then",
+          "        Value.NativeQuery(PostgreSQL.Database(PostgresServer, PostgresDatabase), \"SELECT * FROM mart.bi_reviews\", null, [EnableFolding=true])",
+          "    else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"\\reviews.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])",
+          "in Source"
+        ],
+        "kind": "m",
+        "lineageTag": "9727d042-31a3-4af3-9fc1-081956517a73"
+      },
+      {
+        "name": "ProductSource",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = if SourceMode = \"PostgreSQL\" then",
+          "        Value.NativeQuery(PostgreSQL.Database(PostgresServer, PostgresDatabase), \"SELECT * FROM mart.bi_products\", null, [EnableFolding=true])",
+          "    else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"\\products.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])",
+          "in Source"
+        ],
+        "kind": "m",
+        "lineageTag": "f23e1377-19e1-4ef5-b90a-d46ec48c1728"
+      },
+      {
+        "name": "DQSource",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = if SourceMode = \"PostgreSQL\" then",
+          "        Value.NativeQuery(PostgreSQL.Database(PostgresServer, PostgresDatabase), \"SELECT * FROM mart.bi_dq_checks\", null, [EnableFolding=true])",
+          "    else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"\\dq_checks.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])",
+          "in Source"
+        ],
+        "kind": "m",
+        "lineageTag": "7fb990da-7fbd-497d-8def-2b156002f620"
+      },
+      {
+        "name": "BuildSource",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = if SourceMode = \"PostgreSQL\" then",
+          "        Value.NativeQuery(PostgreSQL.Database(PostgresServer, PostgresDatabase), \"SELECT * FROM mart.bi_build_info\", null, [EnableFolding=true])",
+          "    else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"\\build_info.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])",
+          "in Source"
+        ],
+        "kind": "m",
+        "lineageTag": "e51bd12e-5ed1-4bfe-85a9-d41ca36a452a"
+      },
+      {
+        "name": "OutcomeSource",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = if SourceMode = \"PostgreSQL\" then",
+          "        Value.NativeQuery(PostgreSQL.Database(PostgresServer, PostgresDatabase), \"SELECT 'Accepted' AS outcome, accepted AS records FROM mart.bi_build_info UNION ALL SELECT 'Rejected', rejected FROM mart.bi_build_info UNION ALL SELECT 'Duplicates removed', duplicates FROM mart.bi_build_info\", null, [EnableFolding=true])",
+          "    else Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"\\quality_outcomes.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])",
+          "in Source"
+        ],
+        "kind": "m",
+        "lineageTag": "68b38e3c-5215-412b-9f67-23f38d98dd77"
+      },
+      {
+        "name": "CalendarSource",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    RawDates = List.Transform(ReviewSource[review_date], each Date.From(_, \"en-US\")),",
+          "    StartDate = Date.StartOfYear(List.Min(RawDates)),",
+          "    EndDate = Date.EndOfYear(List.Max(RawDates)),",
+          "    Calendar = Table.FromList(List.Dates(StartDate, Duration.Days(EndDate-StartDate)+1, #duration(1,0,0,0)), Splitter.SplitByNothing(), {\"date\"}),",
+          "    Year = Table.AddColumn(Calendar,\"year\", each Date.Year([date])),",
+          "    Month = Table.AddColumn(Year,\"month\",each Date.ToText([date],\"yyyy-MM\")),",
+          "    MonthName = Table.AddColumn(Month,\"month_name\",each Date.ToText([date],\"MMM\",\"en-US\")),",
+          "    MonthNo = Table.AddColumn(MonthName,\"month_number\",each Date.Month([date])),",
+          "    Quarter = Table.AddColumn(MonthNo,\"quarter\",each \"Q\" & Text.From(Date.QuarterOfYear([date])))",
+          "in Quarter"
+        ],
+        "kind": "m",
+        "lineageTag": "eba66faa-9129-4730-a0b9-1adcad5dc5e4"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "677d7218-0a3c-4354-8adf-4df5242a6a82",
+        "fromColumn": "Product ID",
+        "fromTable": "Reviews",
+        "toColumn": "Product ID",
+        "toTable": "Products"
+      },
+      {
+        "name": "b35eb65a-c00d-43bf-bc18-9a29fb194d49",
+        "fromColumn": "Review Date",
+        "fromTable": "Reviews",
+        "toColumn": "Date",
+        "toTable": "Dates"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Reviews",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Feedback ID",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "625211a0-021d-48ef-b24d-c12b99833170",
+            "sourceColumn": "feedback_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Source Record ID",
+            "dataType": "string",
+            "lineageTag": "3346cd3c-794d-42ad-8b28-04b5f51409c1",
+            "sourceColumn": "source_record_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product ID",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "824ded2f-b219-4390-89fc-856f4b55b255",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Review Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd MMM yyyy",
+            "lineageTag": "a9031399-c29d-46a9-bd70-6a1ac37a8509",
+            "sourceColumn": "review_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Rating",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "5779b7fc-660c-4179-bfcd-bb6c44bdfe9e",
+            "sourceColumn": "rating",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Review Title",
+            "dataType": "string",
+            "lineageTag": "826f463c-a941-4c22-b103-e5e5c66946fd",
+            "sourceColumn": "review_title",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Review Text",
+            "dataType": "string",
+            "lineageTag": "fa37fe83-d07a-4a31-aa62-4fcd4fe91421",
+            "sourceColumn": "text_clean",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Purchase",
+            "dataType": "string",
+            "lineageTag": "307aca6f-3018-4f54-a88e-ac0d33efbf61",
+            "sourceColumn": "verified_purchase",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Helpful Vote Count",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "4e25da94-61a0-4e95-857e-6041fada8cf5",
+            "sourceColumn": "helpful_vote",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Rating Band",
+            "dataType": "string",
+            "lineageTag": "666e8b45-c751-47ad-acb5-a6566f2bb43c",
+            "sourceColumn": "rating_band",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sentiment",
+            "dataType": "string",
+            "lineageTag": "1a1fc4bf-fb04-48b2-8786-6647d5062fa5",
+            "sourceColumn": "sentiment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Confidence",
+            "dataType": "double",
+            "formatString": "0.0%",
+            "lineageTag": "322368b0-dd44-4c21-a171-5ab11cf18411",
+            "sourceColumn": "confidence",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "lineageTag": "5734712e-cf03-489b-ab97-224034f68789",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Model",
+            "dataType": "string",
+            "lineageTag": "ae8115ed-a40b-4442-9029-5c4b083bf642",
+            "sourceColumn": "model_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Batch",
+            "dataType": "string",
+            "lineageTag": "1fd162d6-f60c-4755-aa51-715ded02425f",
+            "sourceColumn": "batch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "processed_at",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "2ed7d9a4-19ee-4296-96ce-488ec473162f",
+            "sourceColumn": "processed_at",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "One row per accepted review. Local preview contains real reviews with pending AI fields. Production reads mart.bi_reviews.",
+        "lineageTag": "99cee7fc-46c1-4175-9966-158b6b0043d7",
+        "measures": [
+          {
+            "name": "Reviews",
+            "description": "Accepted unique reviews within the current filter context. Local preview uses the documented product/user/text-hash key.",
+            "displayFolder": "01 | Review overview",
+            "expression": "COALESCE(COUNTROWS(Reviews), 0)",
+            "formatString": "#,0",
+            "lineageTag": "b211e85c-9a54-467b-bc49-68b02e288868"
+          },
+          {
+            "name": "Average Rating",
+            "description": "Average Rating",
+            "displayFolder": "01 | Review overview",
+            "expression": "AVERAGE(Reviews[Rating])",
+            "formatString": "0.00",
+            "lineageTag": "0ded6712-c7c1-4b53-94ad-c71231944711"
+          },
+          {
+            "name": "Reviewed Products",
+            "description": "Reviewed Products",
+            "displayFolder": "01 | Review overview",
+            "expression": "DISTINCTCOUNT(Reviews[Product ID])",
+            "formatString": "#,0",
+            "lineageTag": "0e3d6818-9a96-4cc4-bb6b-069b91171776"
+          },
+          {
+            "name": "Verified Reviews",
+            "description": "Verified Reviews",
+            "displayFolder": "01 | Review overview",
+            "expression": "CALCULATE([Reviews], KEEPFILTERS(Reviews[Purchase] = \"Verified\"))",
+            "formatString": "#,0",
+            "lineageTag": "6f6ab79a-dc81-4a41-988c-8c38bb396c76"
+          },
+          {
+            "name": "Verified Share",
+            "description": "Verified Share",
+            "displayFolder": "01 | Review overview",
+            "expression": "DIVIDE([Verified Reviews], [Reviews])",
+            "formatString": "0.0%",
+            "lineageTag": "b04f97b8-8564-44da-9d08-8594f60f7834"
+          },
+          {
+            "name": "Favorable Reviews",
+            "description": "Favorable Reviews",
+            "displayFolder": "01 | Review overview",
+            "expression": "CALCULATE([Reviews], KEEPFILTERS(Reviews[Rating] >= 4))",
+            "formatString": "#,0",
+            "lineageTag": "baeef54e-e156-423a-b538-3157998978d9"
+          },
+          {
+            "name": "Favorable Share",
+            "description": "Share of reviews rated 4 or 5 stars. This is a rating metric, not model sentiment.",
+            "displayFolder": "01 | Review overview",
+            "expression": "DIVIDE([Favorable Reviews], [Reviews])",
+            "formatString": "0.0%",
+            "lineageTag": "88036ae7-bd59-4b7d-bc61-40730c312c0e"
+          },
+          {
+            "name": "Unfavorable Reviews",
+            "description": "Unfavorable Reviews",
+            "displayFolder": "01 | Review overview",
+            "expression": "CALCULATE([Reviews], KEEPFILTERS(Reviews[Rating] <= 2))",
+            "formatString": "#,0",
+            "lineageTag": "2cf085f4-6af5-45d4-87ee-dad0c477bf91"
+          },
+          {
+            "name": "Unfavorable Share",
+            "description": "Unfavorable Share",
+            "displayFolder": "01 | Review overview",
+            "expression": "DIVIDE([Unfavorable Reviews], [Reviews])",
+            "formatString": "0.0%",
+            "lineageTag": "bd4d0e24-a5fe-469d-8e87-0ae2105498e1"
+          },
+          {
+            "name": "Helpful Votes",
+            "description": "Helpful Votes",
+            "displayFolder": "01 | Review overview",
+            "expression": "SUM(Reviews[Helpful Vote Count])",
+            "formatString": "#,0",
+            "lineageTag": "be0c3fcf-3db7-4108-9da7-094c10855996"
+          },
+          {
+            "name": "Top Product Reviews",
+            "description": "Top Product Reviews",
+            "displayFolder": "02 | Products and publishers",
+            "expression": "VAR RankValue = RANKX(ALLSELECTED(Products[Magazine]), [Reviews], , DESC, DENSE) RETURN IF([Reviews] > 0 && RankValue <= 10, [Reviews])",
+            "formatString": "#,0",
+            "lineageTag": "14d97785-ba04-4242-8303-d74285612209"
+          },
+          {
+            "name": "Top Publisher Reviews",
+            "description": "Top Publisher Reviews",
+            "displayFolder": "02 | Products and publishers",
+            "expression": "VAR RankValue = RANKX(ALLSELECTED(Products[Publisher]), [Reviews], , DESC, DENSE) RETURN IF([Reviews] > 0 && RankValue <= 10, [Reviews])",
+            "formatString": "#,0",
+            "lineageTag": "d548cc48-6f97-4fe7-a624-8513fa1621e4"
+          },
+          {
+            "name": "Scored Reviews",
+            "description": "Scored Reviews",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "CALCULATE([Reviews], KEEPFILTERS(Reviews[Status] = \"ok\"), KEEPFILTERS(Reviews[Sentiment] IN {\"positive\", \"neutral\", \"negative\"}))",
+            "formatString": "#,0",
+            "lineageTag": "9f87b652-6923-43cf-9c9f-9b2c417a1434"
+          },
+          {
+            "name": "Pending Reviews",
+            "description": "Pending Reviews",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "CALCULATE([Reviews], KEEPFILTERS(Reviews[Status] = \"pending\"))",
+            "formatString": "#,0",
+            "lineageTag": "3cfa2a1e-16f7-4746-9489-08e0656bb8bc"
+          },
+          {
+            "name": "Failed Reviews",
+            "description": "Failed Reviews",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "CALCULATE([Reviews], KEEPFILTERS(Reviews[Status] = \"failed\"))",
+            "formatString": "#,0",
+            "lineageTag": "8049eae3-9cda-4d78-a0cf-606bda1027e0"
+          },
+          {
+            "name": "Model Coverage",
+            "description": "Successfully scored reviews divided by accepted reviews in the selected context.",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "DIVIDE([Scored Reviews], [Reviews])",
+            "formatString": "0.0%",
+            "lineageTag": "1eb8f19d-1919-461a-997f-416f5feb17b5"
+          },
+          {
+            "name": "Positive Share",
+            "description": "Positive Share",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "DIVIDE(CALCULATE([Scored Reviews], KEEPFILTERS(Reviews[Sentiment] = \"positive\")), [Scored Reviews])",
+            "formatString": "0.0%",
+            "lineageTag": "d7e8b306-30b9-4321-a1aa-fa13fb45cb24"
+          },
+          {
+            "name": "Negative Share",
+            "description": "Negative Share",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "DIVIDE(CALCULATE([Scored Reviews], KEEPFILTERS(Reviews[Sentiment] = \"negative\")), [Scored Reviews])",
+            "formatString": "0.0%",
+            "lineageTag": "415a2b57-72c8-4e16-95f0-f03facafda92"
+          },
+          {
+            "name": "Average Confidence",
+            "description": "Model confidence, not a measured accuracy score.",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "CALCULATE(AVERAGE(Reviews[Confidence]), KEEPFILTERS(Reviews[Status] = \"ok\"))",
+            "formatString": "0.0%",
+            "lineageTag": "0aa9c95e-0be1-420a-a7ed-1fb2def1d76c"
+          },
+          {
+            "name": "Model Status",
+            "description": "Model Status",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "IF([Scored Reviews] = 0, \"Awaiting model output\", \"Model results available\")",
+            "formatString": "@",
+            "lineageTag": "da04d02a-5a1f-4c72-922e-1aea575dfc6f"
+          },
+          {
+            "name": "Model Note",
+            "description": "Model Note",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "IF([Scored Reviews] = 0, \"MODEL OUTPUT PENDING | No predictions exist in the current selection. Sentiment and confidence remain unavailable until the team gold output is connected. Star ratings are not model sentiment.\", \"MODEL OUTPUT AVAILABLE | Sentiment charts include successful inference only. Pending and failed reviews remain visible in coverage metrics. Confidence is not measured model accuracy.\")",
+            "formatString": "@",
+            "lineageTag": "9b51375a-27e1-4246-84fa-790621d23dbd"
+          },
+          {
+            "name": "Raw Records",
+            "description": "Raw Records",
+            "displayFolder": "04 | Batch quality",
+            "expression": "SUM(Build[Raw Records])",
+            "formatString": "#,0",
+            "lineageTag": "21093bc6-49ef-43f4-b459-9386068dbb48"
+          },
+          {
+            "name": "Accepted Records",
+            "description": "Accepted Records",
+            "displayFolder": "04 | Batch quality",
+            "expression": "SUM(Build[Accepted Records])",
+            "formatString": "#,0",
+            "lineageTag": "f4a8535d-dea3-4cbc-bc11-a5ffd60ee10e"
+          },
+          {
+            "name": "Rejected Records",
+            "description": "Rejected Records",
+            "displayFolder": "04 | Batch quality",
+            "expression": "SUM(Build[Rejected Records])",
+            "formatString": "#,0",
+            "lineageTag": "993ec4a3-81ba-439a-94f7-267d34636212"
+          },
+          {
+            "name": "Duplicate Records",
+            "description": "Duplicate Records",
+            "displayFolder": "04 | Batch quality",
+            "expression": "SUM(Build[Duplicate Records])",
+            "formatString": "#,0",
+            "lineageTag": "c330f2ba-59f3-4266-b8e3-03b6f9798ba2"
+          },
+          {
+            "name": "Acceptance Rate",
+            "description": "Acceptance Rate",
+            "displayFolder": "04 | Batch quality",
+            "expression": "DIVIDE([Accepted Records], [Raw Records])",
+            "formatString": "0.00%",
+            "lineageTag": "0a04d01e-ba58-4351-aa44-c29ecf370868"
+          },
+          {
+            "name": "Reconciliation Delta",
+            "description": "Reconciliation Delta",
+            "displayFolder": "04 | Batch quality",
+            "expression": "[Raw Records] - [Accepted Records] - [Rejected Records] - [Duplicate Records]",
+            "formatString": "#,0",
+            "lineageTag": "a80f718f-0150-481b-a9f6-5d8547762a2a"
+          },
+          {
+            "name": "Passed Checks",
+            "description": "Passed Checks",
+            "displayFolder": "04 | Batch quality",
+            "expression": "CALCULATE(COUNTROWS(Quality), Quality[Result] = \"Passed\")",
+            "formatString": "#,0",
+            "lineageTag": "49d5eb0a-e22a-4d41-b220-518bbc5f2ebd"
+          },
+          {
+            "name": "Failed Checks",
+            "description": "Failed Checks",
+            "displayFolder": "04 | Batch quality",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(Quality), Quality[Result] = \"Failed\"),0)",
+            "formatString": "#,0",
+            "lineageTag": "add91b86-9c73-4444-bf3d-8992fbad87e6"
+          },
+          {
+            "name": "Dataset Mode",
+            "description": "Dataset Mode",
+            "displayFolder": "05 | Report context",
+            "expression": "SELECTEDVALUE(Build[Mode], \"Multiple batches\")",
+            "formatString": "@",
+            "lineageTag": "f88570af-f9cf-45dd-a74a-c03666c57a1b"
+          },
+          {
+            "name": "Review Period",
+            "description": "Review Period",
+            "displayFolder": "05 | Report context",
+            "expression": "VAR A = MIN(Reviews[Review Date]) VAR B = MAX(Reviews[Review Date]) RETURN IF(ISBLANK(A), \"No reviews selected\", FORMAT(A, \"dd MMM yyyy\") & \"  to  \" & FORMAT(B, \"dd MMM yyyy\"))",
+            "formatString": "@",
+            "lineageTag": "c4813f3a-3305-4b9a-8ac0-eb0d62d1e223"
+          },
+          {
+            "name": "Top 5 Publisher Reviews",
+            "displayFolder": "02 | Products and publishers",
+            "expression": "VAR RankValue = RANKX(ALLSELECTED(Products[Publisher]), [Reviews], , DESC, DENSE) RETURN IF([Reviews] > 0 && RankValue <= 5, [Reviews])",
+            "formatString": "#,0",
+            "lineageTag": "06c20868-06af-4ac2-a873-45763deb2eee"
+          },
+          {
+            "name": "Scored Chart Reviews",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "IF([Scored Reviews] > 0, [Scored Reviews])",
+            "formatString": "#,0",
+            "lineageTag": "59eb628f-7637-4a97-a3de-53d758402491"
+          },
+          {
+            "name": "Negative Share Label",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "IF(ISBLANK([Negative Share]), \"Pending\", FORMAT([Negative Share], \"0.0%\"))",
+            "formatString": "@",
+            "lineageTag": "d568fe9f-41a5-4fd0-963a-23859b79c9b8"
+          },
+          {
+            "name": "Positive Share Label",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "IF(ISBLANK([Positive Share]), \"Pending\", FORMAT([Positive Share], \"0.0%\"))",
+            "formatString": "@",
+            "lineageTag": "802096c9-8a05-49cb-8302-91a54eceeda5"
+          },
+          {
+            "name": "Confidence Label",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "IF(ISBLANK([Average Confidence]), \"Pending\", FORMAT([Average Confidence], \"0.0%\"))",
+            "formatString": "@",
+            "lineageTag": "8a78c346-ee0f-40de-b2ad-252b974759bb"
+          },
+          {
+            "name": "Review Volume",
+            "displayFolder": "03 | Model sentiment",
+            "expression": "COUNTROWS(Reviews)",
+            "formatString": "#,0",
+            "lineageTag": "51bf0c80-0ba8-411b-9826-cbfe4b15bb79"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Reviews",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.ReplaceValue(ReviewSource, \"\", null, Replacer.ReplaceValue, {\"confidence\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"feedback_id\", type text}, {\"source_record_id\", type text}, {\"product_id\", type text}, {\"review_date\", type date}, {\"rating\", Int64.Type}, {\"review_title\", type text}, {\"text_clean\", type text}, {\"verified_purchase\", type text}, {\"helpful_vote\", Int64.Type}, {\"rating_band\", type text}, {\"sentiment\", type text}, {\"confidence\", type number}, {\"status\", type text}, {\"model_name\", type text}, {\"batch_id\", type text}}, \"en-US\")",
+                "in Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Products",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Product ID",
+            "dataType": "string",
+            "isHidden": true,
+            "isKey": true,
+            "lineageTag": "8c044818-78d3-415b-907a-c30ce18481db",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product Title",
+            "dataType": "string",
+            "lineageTag": "90eb2fcb-93d7-407d-aab6-1aa9eed5463b",
+            "sourceColumn": "product_title",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Magazine",
+            "dataType": "string",
+            "lineageTag": "e49dd3be-93a2-4805-ae06-d5ef6049c914",
+            "sourceColumn": "product_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "lineageTag": "8cda52a7-f31e-49c7-af95-c802bbdaeb0c",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Publisher",
+            "dataType": "string",
+            "lineageTag": "b4346b05-9971-4bc9-a9b3-58bcc991e119",
+            "sourceColumn": "store",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Catalog Rating",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "4120ae2e-4e11-4ac9-8fc5-3e8af8aea5ca",
+            "sourceColumn": "average_rating",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Catalog Rating Count",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "5c41629f-ea3b-403f-8449-4c88a6074583",
+            "sourceColumn": "rating_number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Catalog Price",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "872ba429-07f5-41bb-9011-21720c555656",
+            "sourceColumn": "price",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Product dimension. Magazine includes ASIN to distinguish separate products with the same title. Catalog ratings are not the average of filtered review rows.",
+        "lineageTag": "cb0053a4-c9a4-4411-bbb4-2284c1a13a53",
+        "partitions": [
+          {
+            "name": "Products",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.ReplaceValue(ProductSource, \"\", null, Replacer.ReplaceValue, {\"price\", \"average_rating\", \"rating_number\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"product_id\", type text}, {\"product_title\", type text}, {\"product_label\", type text}, {\"category\", type text}, {\"store\", type text}, {\"average_rating\", type number}, {\"rating_number\", Int64.Type}, {\"price\", type number}}, \"en-US\")",
+                "in Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dates",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd MMM yyyy",
+            "isKey": true,
+            "lineageTag": "49212688-b745-4c55-b1e8-1d21db8f3bf6",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "a89609d4-3065-44ca-9a86-14282a49bdc4",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "lineageTag": "c801f2f3-201a-4b26-b6d1-443015a4bff9",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month Name",
+            "dataType": "string",
+            "lineageTag": "3fb1c887-723e-4168-ae30-6a0748ea6264",
+            "sortByColumn": "Month Number",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month Number",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "isHidden": true,
+            "lineageTag": "bb627983-c97c-4541-9c29-b6a169afac66",
+            "sourceColumn": "month_number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "lineageTag": "0c675a33-f5ae-40c9-85ea-33710112b433",
+            "sourceColumn": "quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month Start",
+            "dataType": "dateTime",
+            "expression": "DATE(YEAR(Dates[Date]), MONTH(Dates[Date]), 1)",
+            "formatString": "MMM yyyy",
+            "lineageTag": "dd867ba5-1494-4c21-84bc-25ed57fbf0b2",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "dataCategory": "Time",
+        "description": "Continuous calendar covering complete years in the review dataset.",
+        "lineageTag": "30826040-4603-475b-80cb-115a4f5dab4d",
+        "partitions": [
+          {
+            "name": "Dates",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = CalendarSource,",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"date\", type date}, {\"year\", Int64.Type}, {\"month\", type text}, {\"month_name\", type text}, {\"month_number\", Int64.Type}, {\"quarter\", type text}}, \"en-US\")",
+                "in Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Quality",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Run",
+            "dataType": "string",
+            "lineageTag": "310baf6d-b0e5-4e7f-a6e8-141bba57f08f",
+            "sourceColumn": "run_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Stage",
+            "dataType": "string",
+            "lineageTag": "f75fdde0-2ab2-442e-bd26-ebd3a0660c93",
+            "sourceColumn": "stage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Check",
+            "dataType": "string",
+            "lineageTag": "72850c64-0010-4ca7-9021-8e4c3d21447f",
+            "sourceColumn": "check_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Result",
+            "dataType": "string",
+            "lineageTag": "83f2c826-5221-40e0-b7b0-90d2e4662da0",
+            "sourceColumn": "result",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Details",
+            "dataType": "string",
+            "lineageTag": "945ebac0-04c9-4a6c-b9ff-1e0cd6cc448a",
+            "sourceColumn": "details",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Checked At",
+            "dataType": "string",
+            "lineageTag": "549bb301-6290-48a8-a525-d81e8c6ec434",
+            "sourceColumn": "checked_at",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Batch-wide quality checks, independent of review slicers. Local preview checks are not Airflow run results.",
+        "lineageTag": "ef1999fd-0659-42ad-a92b-26a6c4ba594c",
+        "partitions": [
+          {
+            "name": "Quality",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = DQSource,",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"run_id\", type text}, {\"stage\", type text}, {\"check_name\", type text}, {\"result\", type text}, {\"details\", type text}, {\"checked_at\", type text}}, \"en-US\")",
+                "in Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Build",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Mode",
+            "dataType": "string",
+            "lineageTag": "7b392185-b52c-4232-9981-8c48067244ff",
+            "sourceColumn": "mode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Raw Records",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "144063d6-a142-411b-ac90-3c9659bb1060",
+            "sourceColumn": "raw",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Accepted Records",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "73f6a4ed-f9b7-4bae-8c16-8ea71b3e0920",
+            "sourceColumn": "accepted",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Rejected Records",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "d7210819-3b30-4c1a-a758-9386409b897c",
+            "sourceColumn": "rejected",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Duplicate Records",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "b187135e-125e-4d28-bf6a-8e35015e7e57",
+            "sourceColumn": "duplicates",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "First Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd MMM yyyy",
+            "lineageTag": "7597f010-feb3-49d6-968a-225317ee2002",
+            "sourceColumn": "first_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Last Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd MMM yyyy",
+            "lineageTag": "ac2ecf0d-4b4a-46f1-93ec-2d39fcf3b093",
+            "sourceColumn": "last_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Built At",
+            "dataType": "string",
+            "lineageTag": "55d6f42e-7b1e-4ab5-9611-9a2da8f2ec7d",
+            "sourceColumn": "built_at",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Batch-wide reconciliation and source mode. This table intentionally has no relationships to review dimensions.",
+        "lineageTag": "00bf8bb2-ec79-435a-b737-17f8cbecc366",
+        "partitions": [
+          {
+            "name": "Build",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = BuildSource,",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"mode\", type text}, {\"raw\", Int64.Type}, {\"accepted\", Int64.Type}, {\"rejected\", Int64.Type}, {\"duplicates\", Int64.Type}, {\"first_date\", type date}, {\"last_date\", type date}, {\"built_at\", type text}}, \"en-US\")",
+                "in Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Outcomes",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Outcome",
+            "dataType": "string",
+            "lineageTag": "6d22355f-3a09-411d-93ad-b39562346cd6",
+            "sourceColumn": "outcome",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Records",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "lineageTag": "6ac40b3c-e41d-4148-b9b2-2240c1356132",
+            "sourceColumn": "records",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Reconciliation counts across all records. Local rejection reasons are detailed; production uses batch totals.",
+        "lineageTag": "47867c7f-3064-4d31-9283-c6ec7903bebd",
+        "measures": [
+          {
+            "name": "Outcome Records",
+            "expression": "SUM(Outcomes[Records])",
+            "formatString": "#,0",
+            "lineageTag": "ffe311ce-e278-4172-a5c5-f1bc21a06517"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Outcomes",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = OutcomeSource,",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"outcome\", type text}, {\"records\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

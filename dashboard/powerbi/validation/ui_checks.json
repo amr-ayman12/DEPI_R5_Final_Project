@@ -1,0 +1,16 @@
+{
+  "Power BI Desktop": "2.149.911.0",
+  "native_year_filter": {
+    "year": 2020,
+    "reviews": 5711,
+    "average_rating_display": "3.66",
+    "matches_independent_csv": true
+  },
+  "default_filters_reset": true,
+  "pbix_saved": true,
+  "archive_integrity": "PASS",
+  "review_explorer": "PASS: native table sorted by newest review date; stable row heights; full text available by horizontal scrolling",
+  "quality_checks_table": "PASS: all six local checks visible",
+  "sentiment_page": "PASS: pending explicitly labeled; no fabricated predictions",
+  "pages": 5
+}
