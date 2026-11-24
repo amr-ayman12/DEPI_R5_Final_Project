@@ -5,5 +5,12 @@ USER root
 COPY requirements.txt /tmp/requirements.txt
 RUN pip3 install --no-cache-dir -r /tmp/requirements.txt
 
+# Sentiment inference runs only on Spark workers.  Keep these dependencies out
+# of the shared requirements file so the Airflow image is not needlessly large.
+# The extra index selects PyTorch's CPU-only wheel rather than the CUDA build.
+RUN pip3 install --no-cache-dir \
+    torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu && \
+    pip3 install --no-cache-dir transformers==4.46.3
+
 # PostgreSQL JDBC driver (read source DB / write marts)
 ADD --chmod=644 https://jdbc.postgresql.org/download/postgresql-42.7.4.jar /opt/spark/jars/postgresql-42.7.4.jar
