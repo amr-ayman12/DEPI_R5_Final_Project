@@ -7,7 +7,10 @@ from pyspark.sql import SparkSession, functions as F, types as T
 
 MODEL_PATH = "/opt/project/models/roberta-sentiment"
 PROBABILITIES = ["prob_neg", "prob_neu", "prob_pos"]
-SCHEMA = T.StructType([T.StructField(name, T.DoubleType()) for name in PROBABILITIES])
+SCHEMA = T.StructType([
+    *(T.StructField(name, T.DoubleType()) for name in PROBABILITIES),
+    T.StructField("error", T.StringType()),
+])
 _cache = {}
 
 
@@ -38,21 +41,45 @@ def score_batches(batches: Iterator[pd.Series]) -> Iterator[pd.DataFrame]:
     if not 1 <= max_length <= 512:
         raise ValueError("ENRICH_MAX_LENGTH must be between 1 and 512")
     for texts in batches:
+        values = texts.tolist()
+        order = sorted(
+            (i for i, value in enumerate(values) if isinstance(value, str) and value.strip()),
+            key=lambda i: len(values[i]),
+        )
+        results = [[None, None, None, "empty_text"] for _ in values]
+        if not order:
+            yield pd.DataFrame(results, columns=[*PROBABILITIES, "error"])
+            continue
         tokenizer, model, columns = _load()
-        values = texts.fillna("").tolist()
-        order = sorted(range(len(values)), key=lambda i: len(values[i]))
-        results = [None] * len(values)
-        for start in range(0, len(order), 8):
-            ids = order[start:start + 8]
+
+        def predict(ids):
+            if os.getenv("ENRICH_TEST_FORCE_FAIL") == "1" and any(
+                "FORCE_FAIL" in values[i] for i in ids
+            ):
+                raise ValueError("forced inference failure")
             encoded = tokenizer(
                 [values[i] for i in ids], padding=True, truncation=True,
                 max_length=max_length, return_tensors="pt",
             )
             with torch.inference_mode():
                 probabilities = torch.softmax(model(**encoded).logits, dim=-1)
-            for i, row in zip(ids, probabilities[:, columns].tolist()):
-                results[i] = row
-        yield pd.DataFrame(results, columns=PROBABILITIES)
+            return probabilities[:, columns].tolist()
+
+        for start in range(0, len(order), 8):
+            ids = order[start:start + 8]
+            try:
+                rows = predict(ids)
+            except Exception:
+                for i in ids:
+                    try:
+                        results[i] = [*predict([i])[0], None]
+                    except Exception as exc:
+                        message = str(exc).split("\n", 1)[0]
+                        results[i] = [None, None, None, f"{type(exc).__name__}: {message}"[:500]]
+            else:
+                for i, row in zip(ids, rows):
+                    results[i] = [*row, None]
+        yield pd.DataFrame(results, columns=[*PROBABILITIES, "error"])
 
 
 def main():
@@ -72,7 +99,7 @@ def main():
         )
         score = F.pandas_udf(score_batches, SCHEMA)
         out = (df.withColumn("scores", score("text_clean"))
-               .select("feedback_id", "text_clean", "scores.*")
+               .select("feedback_id", "text_clean", *(F.col(f"scores.{name}") for name in PROBABILITIES))
                .withColumn("confidence", F.greatest(*PROBABILITIES))
                .withColumn("sentiment",
                            F.when(F.col("confidence") == F.col("prob_neg"), "negative")

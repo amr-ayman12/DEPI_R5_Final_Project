@@ -18,6 +18,15 @@ from jobs.udf_test import PROBABILITIES, SCHEMA, score_batches
 DEFAULT_MODEL = "cardiffnlp/twitter-roberta-base-sentiment-latest"
 
 
+def with_sentiment(df):
+    return (df.withColumn("confidence", F.greatest(*PROBABILITIES))
+            .withColumn("sentiment",
+                        F.when(F.col("error").isNotNull(), F.lit(None).cast("string"))
+                        .when(F.col("confidence") == F.col("prob_neg"), "negative")
+                        .when(F.col("confidence") == F.col("prob_neu"), "neutral")
+                        .otherwise("positive")))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Enrich Silver feedback with sentiment")
     parser.add_argument("--date", required=True, help="Silver ingest date (YYYY-MM-DD)")
@@ -41,30 +50,35 @@ def main() -> None:
             return
         score = pandas_udf(score_batches, SCHEMA)
         enriched = (
-            silver.withColumn("scores", score("text_clean"))
-            .select("feedback_id", "scores.*", "batch_id")
-            .withColumn("confidence", F.greatest(*PROBABILITIES))
-            .withColumn("sentiment", F.when(F.col("confidence") == F.col("prob_neg"), "negative")
-                        .when(F.col("confidence") == F.col("prob_neu"), "neutral")
-                        .otherwise("positive"))
+            with_sentiment(silver.withColumn("scores", score("text_clean"))
+                           .select("feedback_id", "scores.*", "batch_id"))
             .withColumn("model_name", F.lit(DEFAULT_MODEL))
             .withColumn("processed_at", F.current_timestamp())
-            .withColumn("status", F.lit("ok"))
+            .withColumn("status", F.when(F.col("error").isNull(), "ok").otherwise("failed"))
             .select("feedback_id", "sentiment", "confidence", *PROBABILITIES,
-                    "model_name", "processed_at", "status", "batch_id")
+                    "model_name", "processed_at", "status", "batch_id", "error")
         )
         batches = [row.batch_id for row in silver.select("batch_id").distinct().collect()]
         if batches != ["b" + run_date.replace("-", "")]:
             raise ValueError(f"Unexpected Silver batch IDs for {run_date}: {batches}")
         output = str(Path(args.gold_path) / "feedback_enriched")
         expected = silver.count()
-        enriched.write.mode("overwrite").partitionBy("batch_id").parquet(output)
+        enriched = enriched.persist()
+        enriched.drop("error").write.mode("overwrite").partitionBy("batch_id").parquet(output)
         written = spark.read.parquet(output).filter(F.col("batch_id") == batches[0])
         written.printSchema()
         actual = written.count()
         unique = written.select("feedback_id").distinct().count()
         if actual != expected or unique != actual:
             raise RuntimeError(f"Row reconciliation failed: silver={expected}, gold={actual}, unique={unique}")
+        failures = enriched.where(F.col("status") == "failed").select(
+            "feedback_id", F.col("error").alias("error_message"),
+            F.lit(1).alias("attempts"), F.col("processed_at").alias("last_attempt_at"),
+        )
+        # Replace this batch even when empty, so a successful rerun clears stale failures.
+        failure_partition = str(Path(args.gold_path) / "inference_failures" / f"batch_id={batches[0]}")
+        failures.write.mode("overwrite").parquet(failure_partition)
+        enriched.unpersist()
         print(f"[INFO] Gold verified for {run_date}: silver={expected}, gold={actual}, unique={unique}")
     except Exception as exc:
         print(f"[ERROR] Gold enrichment failed: {exc}", file=sys.stderr)

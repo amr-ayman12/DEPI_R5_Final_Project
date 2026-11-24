@@ -10,7 +10,7 @@ RUN pip3 install --no-cache-dir -r /tmp/requirements.txt
 # The extra index selects PyTorch's CPU-only wheel rather than the CUDA build.
 RUN pip3 install --no-cache-dir \
     torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu && \
-    pip3 install --no-cache-dir transformers==4.46.3
+    pip3 install --no-cache-dir transformers==4.46.3 pytest==8.3.4
 
 # PostgreSQL JDBC driver (read source DB / write marts)
 ADD --chmod=644 https://jdbc.postgresql.org/download/postgresql-42.7.4.jar /opt/spark/jars/postgresql-42.7.4.jar
