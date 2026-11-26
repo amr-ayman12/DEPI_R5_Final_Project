@@ -34,5 +34,6 @@ Power BI Desktop file; Power BI Service + gateway would be needed for scheduled 
 If the generated report page shows an error for any visual, the model and measures are
 still valid: add the visual by hand from the Fields pane (the measures already exist).
 
-**Status:** the PBIP files are generated; opening, refreshing and saving the `.pbix` in Power
-BI Desktop has **not** been verified by the assistant (desktop control was not permitted).
+**Status:** verified 2026-11-26 in Power BI Desktop 2.145: refresh from PostgreSQL succeeded
+(71K reviews, 69.72% positive, 20.25% negative), both pages render, saved as
+`powerbi/CustomerFeedback.pbix`. Screenshots: `reports/screenshots/powerbi_*.jpg`.

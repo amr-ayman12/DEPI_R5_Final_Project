@@ -4,7 +4,7 @@
 (كل الشغل محلي. الـ GitHub متلمسش: الـ push متعطل في النسخة المحلية `origin (push) = DISABLED_NO_PUSH`، والـ commits محلية بس على branch اسمه `local-integration`.)
 
 ## الملخص في سطرين
-الـ pipeline كله شغال end-to-end على الداتا الكاملة (71,497 سطر) من Airflow: 3 مصادر → Bronze → Spark → Silver → Hugging Face → Gold → Star Schema في PostgreSQL → Streamlit، و45 فحص جودة عدّوا كلهم. ملف Power BI متجهز (موديل + علاقات + DAX + صفحتين) بس **ما اتفتحش ولا اتحفظ كـ .pbix** لأن التحكم في الديسكتوب اترفض — محتاج منك دقيقتين (الخطوات تحت).
+الـ pipeline كله شغال end-to-end على الداتا الكاملة (71,497 سطر) من Airflow: 3 مصادر → Bronze → Spark → Silver → Hugging Face → Gold → Star Schema في PostgreSQL → Streamlit، و45 فحص جودة عدّوا كلهم. وتقرير Power BI اتفتح واتعمله Refresh من PostgreSQL واتحفظ كـ `powerbi\CustomerFeedback.pbix` (صفحتين، الأرقام مطابقة للـ warehouse).
 
 ## جدول 1 — إتمام المشروع
 | المكون | اللي كان موجود | اللي اتعمل | التقنية | الحالة | التحقق |
@@ -19,7 +19,7 @@
 | Star Schema | مفيش | dim_product/date/category/sentiment + fact + marts، load idempotent في transaction واحدة | PostgreSQL + Spark SQL | ✅ | fact = 70,920 = Gold ok |
 | Airflow | مفيش DAG | DAG يومي بـ SparkSubmitOperator (11 task + LLM اختياري) | Airflow 2.10.4 | ✅ | 8 runs ناجحة |
 | Streamlit | مفيش | داشبورد كامل بفلاتر | Streamlit + Plotly | ✅ | screenshots |
-| Power BI | مفيش | PBIP: model.bim + DAX + report.json | Power BI | ⚠️ متجهز، مش متحقق جوه Desktop | — |
+| Power BI | مفيش | موديل + 4 علاقات + DAX + صفحتين، .pbix محفوظ | Power BI | ✅ | Refresh ناجح: 71K review، 69.72% positive، screenshots |
 | LLM (اختياري) | مفيش | llm_extract.py (LangChain+Pydantic+Ollama) | qwen2.5:1.5b | ✅ اتشغل على 30 review | جودة متوسطة |
 | Docs/Scripts | READMEs جزئية | README، diagrams، ERD، 10 scripts، 21 shortcut | — | ✅ | — |
 
@@ -76,7 +76,7 @@
 | E2E عن طريق Airflow | 8 runs (7 أيام sample + full) | 8 | 0 | — | ✅ |
 | Idempotency (rerun نفس اليوم) | 1 | 1 | 0 | — | ✅ أرقام متطابقة |
 | فشل الموديل + retry (forced failure) | 1 | 1 | 0 | — | ✅ |
-| Power BI داخل Desktop | 0 | — | — | 1 | ⚠️ |
+| Power BI داخل Desktop (refresh + الصفحتين) | 1 | 1 | 0 | 0 | ✅ |
 
 الملفات: `reports/tests/`. ملحوظة: فيه run قديم فاشل في Airflow (`scheduled__2026-11-25`) من قبل تصليح الـ permissions — تاريخ مش مشكلة.
 
@@ -94,7 +94,7 @@
 ## جدول 7 — المتبقي
 | المشكلة | السبب | التأثير | المطلوب |
 |---|---|---|---|
-| .pbix مش محفوظ | التحكم في Power BI Desktop اترفض | التقرير لسه PBIP | افتح `powerbi\CustomerFeedback.pbip` واعمل Refresh وSave As (الخطوات في `powerbi/README_PowerBI.md`). لو visual طلع error ضيفه من الـ Fields (الـ measures جاهزة) |
+| Power BI نسخة 32-bit | النسخة المتسطبة 32-bit وMicrosoft وقفت دعمها | شغالة عادي دلوقتي | يفضّل تنزل نسخة 64-bit من Microsoft Store |
 | 100k صف | الداتا 71,497 بس | أقل من هدف الخطة | إضافة category تاني لو الدكتور مصمم |
 | LLM جودته متوسطة | موديل صغير 1.5B على CPU | `complaint` غالباً فاضي | موديل أكبر (مثلاً qwen2.5:7b) لو فيه RAM |
 | Power BI refresh يدوي | Desktop مالوش scheduled refresh | لازم تضغط Refresh بعد كل run | — |

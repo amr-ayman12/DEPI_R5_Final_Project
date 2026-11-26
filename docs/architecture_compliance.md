@@ -12,7 +12,7 @@
 | Tokenization / Sentiment Analysis | Hugging Face | enrich.py | `jobs/enrich.py` + `jobs/udf_test.py` (pandas_udf) | DAG `enrich`, `retry_failed` | `tests/test_enrich.py`, forced-failure check | DQ gold (15 checks) |
 | Enriched Data (Gold) | Parquet | yes | `/opt/lake/gold/*` | – | live test | |
 | Dim Product / Date / Category / Sentiment, Fact Customer Feedback | PostgreSQL | **missing** | `sql/04_dw_star_schema.sql`, `jobs/aggregate.py` | DAG `load_warehouse` | unit (aggregations), live (FK, totals) | DQ warehouse (7 checks) |
-| Power BI Dashboard | Power BI | **missing** | `powerbi/CustomerFeedback.pbip` (model + DAX + report) | PostgreSQL `localhost:5432/feedback` | not verified in Desktop | see `powerbi/README_PowerBI.md` |
+| Power BI Dashboard | Power BI | **missing** | `powerbi/CustomerFeedback.pbip` (model + DAX + report) | PostgreSQL `localhost:5432/feedback` | refreshed in Power BI Desktop | `CustomerFeedback.pbix`, `reports/screenshots/powerbi_*.jpg` |
 | Pipeline Orchestration | Apache Airflow | none | `dags/feedback_etl_dag.py` | all Spark jobs via SparkSubmitOperator | `tests/test_dag.py`; 8 successful DAG runs | Airflow UI grid |
 | Infrastructure | Docker | partial compose | `docker-compose.yml`, 4 Dockerfiles | all services | `scripts/start.ps1` health checks | `docker compose ps` |
 | (PDF) DQ between stages, dead-letter, marts, Streamlit, LLM | PySpark, Postgres, Streamlit, LangChain | partial | `dq_checks.py`, `retry_failed.py`, `mart.*`, `dashboard/`, `llm_extract.py` | DAG | unit + live | dashboard on :8501 |
