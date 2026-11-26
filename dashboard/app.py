@@ -202,7 +202,10 @@ with tab3:
     st.subheader("Pipeline runs")
     runs = q("""SELECT job_name, run_date, status, rows_in, rows_out, round(duration_sec::numeric, 1) duration_sec,
                        finished_at, run_id FROM dq.pipeline_runs ORDER BY finished_at DESC LIMIT 50""")
-    st.dataframe(runs, use_container_width=True, hide_index=True) if not runs.empty else st.info("No runs logged yet.")
+    if runs.empty:
+        st.info("No runs logged yet.")
+    else:
+        st.dataframe(runs, use_container_width=True, hide_index=True)
 
 with tab4:
     sample = q(f"""SELECT d.full_date review_date, p.product_name product, c.category_name category,

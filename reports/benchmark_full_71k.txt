@@ -1,0 +1,32 @@
+﻿   job_name   | status  | rows_in | rows_out |  sec   |  rps  
+--------------+---------+---------+----------+--------+-------
+ ingest       | success |   71497 |    71497 |   12.4 | 
+ clean        | success |   71497 |    70920 |   13.1 | 
+ enrich       | success |   70920 |    70920 | 1472.3 | 48.17
+ retry_failed | success |       0 |        0 |    5.4 | 
+ aggregate    | success |   70920 |    70920 |   20.4 | 
+(5 rows)
+
+ id | total_reviews | positive_reviews | neutral_reviews | negative_reviews |    positive_pct    |    neutral_pct     |    negative_pct     |    avg_rating    |   avg_confidence   | failed_inference |         refreshed_at          
+----+---------------+------------------+-----------------+------------------+--------------------+--------------------+---------------------+------------------+--------------------+------------------+-------------------------------
+  1 |         70920 |            49448 |            7114 |            14358 | 0.6972363226170333 | 0.1003102086858432 | 0.20245346869712352 | 4.03716864072194 | 0.8550288826651615 |                0 | 2026-11-26 17:20:44.093995+00
+(1 row)
+
+ batch_id  | ingest_date | silver_records | rejected_records | scored_ok | scored_failed | success_rate 
+-----------+-------------+----------------+------------------+-----------+---------------+--------------
+ b20261107 | 2026-11-07  |          70920 |                2 |     70920 |             0 |            1
+(1 row)
+
+   stage   | checks | passed | crit_fail | warn 
+-----------+--------+--------+-----------+------
+ silver    |     13 |     13 |         0 |    0
+ bronze    |     10 |     10 |         0 |    0
+ warehouse |      7 |      7 |         0 |    0
+ gold      |     15 |     15 |         0 |    0
+(4 rows)
+
+ reason | count 
+--------+-------
+ n/a    |     1
+(1 row)
+

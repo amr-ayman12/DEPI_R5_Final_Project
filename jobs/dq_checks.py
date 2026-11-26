@@ -85,7 +85,8 @@ def bronze_checks(spark: SparkSession, run_date: date, bronze_path: str, waterma
     ]
     if watermark_counts is not None:
         mismatch = {s: {"bronze": per_source.get(s, 0), "watermark": watermark_counts.get(s, 0)}
-                    for s in VALID_SOURCES if per_source.get(s, 0) != watermark_counts.get(s, 0)}
+                    for s in sorted(set(VALID_SOURCES) | set(per_source) | set(watermark_counts))
+                    if per_source.get(s, 0) != watermark_counts.get(s, 0)}
         checks.append(Check("per_source_reconciliation_with_watermark", not mismatch,
                             failed_records=len(mismatch),
                             details={"per_source": per_source, "watermark": watermark_counts, "mismatch": mismatch}))

@@ -34,6 +34,8 @@ while ((& docker inspect -f "{{.State.Health.Status}}" feedback-pipeline-postgre
 }
 Invoke-Compose exec -T postgres bash /docker-entrypoint-initdb.d/02_apply_schema.sh
 Write-Ok "schema applied (source_db + feedback)"
+Invoke-Compose up init-volumes
+Write-Ok "shared volumes (lake, models) prepared"
 
 Write-Step "Sentiment model (cardiffnlp/twitter-roberta-base-sentiment-latest)"
 # The model lives in the Docker volume "models" (/models/roberta-sentiment), shared by all Spark/Airflow containers.

@@ -1,0 +1,109 @@
+﻿
+{
+  "type" : "struct",
+  "fields" : [ {
+    "name" : "id",
+    "type" : "long",
+    "nullable" : true,
+    "metadata" : { }
+  } ]
+}
+and corresponding Parquet message type:
+message spark_schema {
+  optional int64 id;
+}
+{
+  "type" : "struct",
+  "fields" : [ {
+    "name" : "id",
+    "type" : "long",
+    "nullable" : true,
+    "metadata" : { }
+  } ]
+}
+and corresponding Parquet message type:
+message spark_schema {
+  optional int64 id;
+}
+{
+  "type" : "struct",
+  "fields" : [ {
+    "name" : "id",
+    "type" : "long",
+    "nullable" : true,
+    "metadata" : { }
+  } ]
+}
+and corresponding Parquet message type:
+message spark_schema {
+  optional int64 id;
+}
+Dynamic overwrite: [(1, 'b1'), (3, 'b2')]
+{
+  "type" : "struct",
+  "fields" : [ {
+    "name" : "feedback_id",
+    "type" : "string",
+    "nullable" : true,
+    "metadata" : { }
+  }, {
+    "name" : "text_clean",
+    "type" : "string",
+    "nullable" : true,
+    "metadata" : { }
+  }, {
+    "name" : "batch_id",
+    "type" : "string",
+    "nullable" : true,
+    "metadata" : { }
+  }, {
+    "name" : "ingest_date",
+    "type" : "date",
+    "nullable" : true,
+    "metadata" : { }
+  } ]
+}
+and corresponding Parquet message type:
+message spark_schema {
+  optional binary feedback_id (STRING);
+  optional binary text_clean (STRING);
+  optional binary batch_id (STRING);
+  optional int32 ingest_date (DATE);
+}
+MODEL LOADED in pid 6866
+MODEL LOADED in pid 6865
++---------+-----+
+|sentiment|count|
++---------+-----+
+|     NULL|    3|
+| positive|    1|
++---------+-----+
+[RUN] enrich 2026-11-01 success in 7.27s rows_in=4 rows_out=4 {'ok': 1, 'failed': 3, 'model': 
+'cardiffnlp/twitter-roberta-base-sentiment-latest', 'records_per_sec': 0.55, 'duration_sec': 7.27}
+Run 1: gold=4, ok=1, failed=3, dead_letter=3, unique_gold=4, unique_dead_letter=3
+MODEL LOADED in pid 7251
+MODEL LOADED in pid 7252
++---------+-----+
+|sentiment|count|
++---------+-----+
+|     NULL|    3|
+| positive|    1|
++---------+-----+
+[RUN] enrich 2026-11-01 success in 7.82s rows_in=4 rows_out=4 {'ok': 1, 'failed': 3, 'model': 
+'cardiffnlp/twitter-roberta-base-sentiment-latest', 'records_per_sec': 0.51, 'duration_sec': 7.82}
+Run 2: gold=4, ok=1, failed=3, dead_letter=3, unique_gold=4, unique_dead_letter=3
+MODEL LOADED in pid 7717
+Retry verified: attempted=3, recovered=1, still_failed=2
+[RUN] retry_failed 2026-11-01 success in 8.2s rows_in=3 rows_out=1 {'attempted': 3, 'recovered': 1, 'still_failed': 2, 
+'duration_sec': 8.2}
+Retry run 1: gold=4, ok=2, failed=2, attempts=2
+Retry verified: attempted=2, recovered=0, still_failed=2
+[RUN] retry_failed 2026-11-01 success in 6.4s rows_in=2 rows_out=0 {'attempted': 2, 'recovered': 0, 'still_failed': 2, 
+'duration_sec': 6.4}
+Retry run 2: gold=4, ok=2, failed=2, attempts=3
+No retryable failures.
+[RUN] retry_failed 2026-11-01 success in 2.44s rows_in=0 rows_out=0 {'attempted': 0, 'recovered': 0, 'still_failed': 
+2, 'duration_sec': 2.44}
+Retry run 3: gold=4, ok=2, failed=2, attempts=3
+
+

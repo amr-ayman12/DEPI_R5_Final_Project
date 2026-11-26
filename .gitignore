@@ -22,3 +22,5 @@ venv/
 *.pbix.bak
 powerbi/**/.pbi/cache.abf
 powerbi/**/.pbi/localSettings.json
+data/lake_export/
+powerbi/*.pbix

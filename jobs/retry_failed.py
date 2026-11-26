@@ -96,10 +96,11 @@ def retry(spark, run_date, silver_path, gold):
                 or failed_ids.exceptAll(logged_ids).take(1)
                 or logged_ids.exceptAll(failed_ids).take(1)):
             raise RuntimeError(f"Invalid staged partitions at {staging}")
+        still_failed = staged_failures.count()
         publish([(enriched_path, gold_tmp), (failure_path, failures_tmp)], staging)
         rmtree(staging)
         print(f"Retry verified: attempted={attempted}, recovered={recovered_count}, still_failed={attempted - recovered_count}")
-        return {"attempted": attempted, "recovered": recovered_count, "still_failed": staged_failures.count()}
+        return {"attempted": attempted, "recovered": recovered_count, "still_failed": still_failed}
     finally:
         checks.unpersist()
 

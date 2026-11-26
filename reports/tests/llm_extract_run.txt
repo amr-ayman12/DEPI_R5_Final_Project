@@ -1,0 +1,13 @@
+﻿
+[LLM] 30 negative reviews to extract with qwen2.5:0.5b
++------------+-----+
+|  issue_type|count|
++------------+-----+
+|    delivery|   26|
+|subscription|    2|
+|       other|    2|
++------------+-----+
+[RUN] llm_extract 2026-11-07 success in 28.97s rows_in=30 rows_out=30 {'invalid': 0, 'model': 'qwen2.5:0.5b', 
+'sec_per_review': 0.76, 'duration_sec': 28.97}
+
+

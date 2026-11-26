@@ -60,7 +60,7 @@ MAX_INFERENCE_ATTEMPTS = int(_env("MAX_INFERENCE_ATTEMPTS", "3"))
 
 # ---------------------------------------------------------------- optional LLM extension
 OLLAMA_URL = _env("OLLAMA_URL", "http://ollama:11434")
-OLLAMA_MODEL = _env("OLLAMA_MODEL", "qwen2.5:0.5b")
+OLLAMA_MODEL = _env("OLLAMA_MODEL", "qwen2.5:1.5b")
 
 
 def batch_id_for(run_date) -> str:

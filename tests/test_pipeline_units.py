@@ -141,7 +141,7 @@ def test_gold_dq_detects_probabilities_not_summing_to_one(spark, tmp_path):
     silver, gold = _write_layers(spark, tmp_path, bad_sum=True)
     checks = {c.name: c for c in gold_checks(spark, date(2026, 11, 2), silver, gold)}
     assert not checks["probabilities_sum_to_1"].passed and checks["probabilities_sum_to_1"].failed_records == 1
-    assert not checks["sentiment_equals_argmax"].passed
+    assert checks["confidence_equals_max_probability"].passed   # only the sum is wrong in this fixture
 
 
 def test_bronze_dq_detects_duplicates_and_bad_source(spark, tmp_path):

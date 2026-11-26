@@ -1,0 +1,40 @@
+flowchart LR
+  subgraph L1[1 Data Sources]
+    CSV[Customer Reviews CSV<br/>sample/data/csv]
+    API[Feedback REST API<br/>FastAPI mock-api:8000]
+    SDB[(Customer Support DB<br/>PostgreSQL source_db)]
+  end
+  subgraph L2[2 Extraction - Python / PySpark]
+    ING[jobs/ingest.py<br/>Spark CSV reader + HTTP paging + JDBC<br/>watermarks ingest.watermark]
+    BR[(Bronze Parquet<br/>feedback_raw / ingest_date)]
+  end
+  subgraph L3[3 Processing - Apache Spark]
+    CL[jobs/clean.py<br/>validate · HTML/URL/Unicode clean · dedupe · text_hash]
+    SV[(Silver Parquet<br/>feedback_clean · feedback_rejected · products)]
+  end
+  subgraph L4[4 AI Transformation - Hugging Face]
+    EN[jobs/enrich.py<br/>pandas_udf · tokenizer · RoBERTa sentiment]
+    RT[jobs/retry_failed.py<br/>dead-letter retry ≤3]
+    GD[(Gold Parquet<br/>feedback_enriched · inference_failures · llm_extraction)]
+  end
+  subgraph L5[5 Data Modeling - PostgreSQL feedback]
+    AG[jobs/aggregate.py<br/>Spark SQL + JDBC staging + 1 transaction]
+    DW[(dw star schema<br/>fact_customer_feedback<br/>dim_product · dim_date · dim_category · dim_sentiment)]
+    MT[(mart.summary_* · kpis)]
+  end
+  subgraph L6[6 Serving]
+    PBI[Power BI Desktop<br/>powerbi/CustomerFeedback.pbip]
+    ST[Streamlit + Plotly<br/>dashboard:8501]
+  end
+  DQ{{jobs/dq_checks.py<br/>bronze · silver · gold · warehouse<br/>-> dq.check_results}}
+  CSV & API & SDB --> ING --> BR --> CL --> SV --> EN --> GD
+  EN -. failures .-> RT --> GD
+  GD --> AG --> DW & MT
+  DW --> PBI
+  DW & MT --> ST
+  BR -.-> DQ
+  SV -.-> DQ
+  GD -.-> DQ
+  DW -.-> DQ
+  AF[[Apache Airflow DAG feedback_etl<br/>SparkSubmitOperator · daily]] -.orchestrates.-> ING & CL & EN & RT & AG & DQ
+  DK[[Docker Compose: postgres · spark-master · spark-worker · airflow · mock-api · dashboard · ollama*]]

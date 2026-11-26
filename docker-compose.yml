@@ -31,7 +31,7 @@ x-pipeline-env: &pipeline-env
   SENTIMENT_MODEL_PATH: /models/roberta-sentiment
   DATA_ROOT: /opt/lake
   OLLAMA_URL: http://ollama:11434
-  OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:0.5b}
+  OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
   TZ: UTC
 
 x-spark-common: &spark-common
@@ -39,9 +39,13 @@ x-spark-common: &spark-common
     context: .
     dockerfile: docker/Dockerfile.spark
   image: feedback-spark:3.5.3
-  user: root
+  # Same uid as Airflow: driver (Airflow) and executors (Spark) own the same lake files.
+  user: "${AIRFLOW_UID:-50000}:0"
   environment:
     <<: *pipeline-env
+    HOME: /home/airflow
+    SPARK_WORKER_DIR: /tmp/spark-work
+    SPARK_LOCAL_DIRS: /tmp/spark-local
   volumes:
     - ./:/opt/project
     - models:/models
@@ -121,11 +125,20 @@ services:
     restart: unless-stopped
     networks: [feedback-net]
 
+  init-volumes:              # one-shot: make the shared volumes writable for uid 50000
+    <<: *spark-common
+    user: root
+    command: bash -c "mkdir -p /opt/lake /models && chown -R ${AIRFLOW_UID:-50000}:0 /opt/lake /models && chmod -R ug+rwX /opt/lake /models && echo volumes-ready"
+    restart: "no"
+
   spark-master:
     <<: *spark-common
     hostname: spark-master
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
     command: >
-      bash -c "mkdir -p /opt/lake && chmod 777 /opt/lake /models && exec /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+      bash -c "exec /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
       --host spark-master --port 7077 --webui-port 8080"
     ports:
       - "${SPARK_MASTER_UI_PORT:-8081}:8080"
@@ -142,10 +155,10 @@ services:
     <<: *spark-common
     hostname: spark-worker
     command: >
-      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      bash -c "exec /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
       spark://spark-master:7077
       --cores ${SPARK_WORKER_CORES:-4} --memory ${SPARK_WORKER_MEMORY:-2g}
-      --webui-port 8081
+      --webui-port 8081"
     ports:
       - "${SPARK_WORKER_UI_PORT:-8082}:8081"
     depends_on:
@@ -159,10 +172,10 @@ services:
     hostname: spark-worker-2
     profiles: ["scale"]
     command: >
-      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      bash -c "exec /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
       spark://spark-master:7077
       --cores ${SPARK_WORKER_CORES:-4} --memory ${SPARK_WORKER_MEMORY:-2g}
-      --webui-port 8081
+      --webui-port 8081"
     ports:
       - "${SPARK_WORKER2_UI_PORT:-8083}:8081"
     depends_on:

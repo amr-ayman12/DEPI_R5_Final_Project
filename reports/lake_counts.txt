@@ -1,0 +1,10 @@
+﻿
+============================== bronze/feedback_raw 71497 rows
+============================== silver/feedback_clean 70920 rows
+============================== silver/feedback_rejected 2 rows
+============================== silver/products 3391 rows
+============================== gold/feedback_enriched 70920 rows
+============================== gold/inference_failures 0 rows
+============================== gold/llm_extraction 30 rows
+
+

@@ -78,8 +78,11 @@ def main() -> None:
         with JobRun(spark, run_id, "enrich", run_day) as run:
             output = str(Path(args.gold_path) / "feedback_enriched")
             failure_partition = Path(args.gold_path) / "inference_failures" / f"batch_id={batch}"
-            silver_part = Path(args.silver_path) / f"ingest_date={run_date}"
-            if not silver_part.exists():
+            silver = None
+            if Path(args.silver_path).exists():
+                silver = spark.read.parquet(args.silver_path).filter(
+                    F.col("ingest_date") == F.lit(run_date).cast("date"))
+            if silver is None or silver.limit(1).count() == 0:
                 print(f"[INFO] No Silver rows for {run_date}; nothing to enrich.")
                 for stale in (Path(output) / f"batch_id={batch}", failure_partition):
                     if stale.exists():
@@ -87,9 +90,6 @@ def main() -> None:
                         print(f"[INFO] Removed stale {stale}")
                 run.rows_in = run.rows_out = 0
                 return
-            silver = spark.read.parquet(args.silver_path).filter(
-                F.col("ingest_date") == F.lit(run_date).cast("date")
-            )
             batches = [row.batch_id for row in silver.select("batch_id").distinct().collect()]
             if batches != [batch]:
                 raise ValueError(f"Unexpected Silver batch IDs for {run_date}: {batches}")

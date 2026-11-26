@@ -20,5 +20,5 @@ def test_dag_imports_and_has_expected_order():
     spark_tasks = [t for t in dag.tasks if t.task_type == "SparkSubmitOperator"]
     assert len(spark_tasks) == 10
     for t in spark_tasks:
-        assert t._application.startswith("/opt/project/jobs/")
-        assert "{{ ds }}" in t._application_args
+        assert t.application.startswith("/opt/project/jobs/")
+        assert "{{ ds }}" in t.application_args

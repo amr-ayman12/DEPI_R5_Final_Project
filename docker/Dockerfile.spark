@@ -21,6 +21,10 @@ ADD --chmod=644 https://jdbc.postgresql.org/download/postgresql-42.7.4.jar /opt/
 # Test-only extras: lets pytest import the mock API module inside this image
 RUN pip3 install --no-cache-dir fastapi==0.115.6 httpx==0.28.1
 
+# Spark runs as uid 50000 (same as Airflow) so driver and executors own the same lake files.
+# Hadoop's login needs a passwd entry for that uid.
+RUN useradd -u 50000 -g 0 -m -d /home/airflow -s /bin/bash airflow
+
 ENV PYTHONPATH=/opt/project \
     PYSPARK_PYTHON=python3 \
     OMP_NUM_THREADS=1 \
