@@ -31,6 +31,18 @@ in `gold.feedback_enriched` in `sql/schema.sql`. This stage writes successful
 predictions and retains failed rows with null scores. Failure details are written
 after the enriched rows under `data/gold/inference_failures`, in the same batch.
 
+For the Docker Spark standalone cluster, submit from `spark-master` and run
+the two jobs in this order for the same date:
+
+```powershell
+docker compose exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --conf spark.driver.host=spark-master --conf spark.executorEnv.PYTHONPATH=/opt/project --conf spark.cores.max=1 /opt/project/jobs/enrich.py --date 2026-11-01
+docker compose exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --conf spark.driver.host=spark-master --conf spark.executorEnv.PYTHONPATH=/opt/project --conf spark.cores.max=1 /opt/project/jobs/retry_failed.py --date 2026-11-01
+```
+
+The driver host above is for submissions made inside `spark-master`. For an
+Airflow submission, use a driver address reachable from the Spark worker.
+`spark.cores.max=1` limits concurrent model copies in this development setup.
+
 Retry a batch with `jobs/retry_failed.py --date YYYY-MM-DD` via Spark. The
 initial enrichment counts as attempt one. Retrying stops at three attempts,
 and recovered rows leave the failure dataset. Schedule enrichment and retry
@@ -45,6 +57,11 @@ In batch `b20261101`, three five-star reviews classified as negative
 expressed sadness that the magazine was discontinued, disappointment that it
 was a four-page pamphlet, and a request to cancel despite praise in the title.
 Star ratings and text sentiment can capture different things.
+
+`jobs/udf_test.py` contains the shared production scoring code used by
+enrichment and retry, and can also be run as a smoke check. Confidence is
+the highest class probability. Ties prefer negative, then neutral, then positive.
+Unit tests use a mock model for scoring failure cases.
 
 Run the enrichment unit tests from the Spark image:
 
