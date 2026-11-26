@@ -1,5 +1,24 @@
 __pycache__/
 *.pyc
-data/bronze/
-data/smoke_test_parquet/
 .pytest_cache/
+.env
+# generated pipeline data (Parquet layers) and generated source profiles
+data/bronze/
+data/silver/
+data/gold/
+data/sources/
+data/smoke_test_parquet/
+spark-warehouse/
+metastore_db/
+derby.log
+# model weights / caches
+models/
+# airflow runtime
+logs/
+# local virtual environments
+.venv/
+venv/
+# Power BI cache files
+*.pbix.bak
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json

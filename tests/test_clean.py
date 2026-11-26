@@ -12,18 +12,7 @@ from jobs.clean import (
 )
 
 
-@pytest.fixture(scope="session")
-def spark():
-    session = (
-        SparkSession.builder
-        .master("local[1]")
-        .appName("test-silver-clean")
-        .config("spark.sql.session.timeZone", "UTC")
-        .config("spark.ui.enabled", "false")
-        .getOrCreate()
-    )
-    yield session
-    session.stop()
+# the `spark` fixture comes from tests/conftest.py (one shared local session)
 
 
 ################ 1. Text Normalization & Hashing Tests ##############################
@@ -84,7 +73,7 @@ def test_validation_rules_dedup_and_reconciliation(spark):
     batch_id = "b20261101"
 
     products_df = spark.createDataFrame(
-        [("P001", "National Geographic", "Magazine Subscriptions", "NatGeo", 4.7, 1200, 19.99)],
+        [("P001", "National Geographic", "Magazine Subscriptions", "Science, History & Nature", "NatGeo", 4.7, 1200, 19.99)],
         schema=SILVER_PRODUCTS_SCHEMA,
     )
 

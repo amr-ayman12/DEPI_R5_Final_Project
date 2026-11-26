@@ -1,0 +1,4 @@
+# Optional LLM extension (jobs/llm_extract.py): LangChain + Pydantic talking to a local Ollama.
+langchain-core==0.3.28
+langchain-ollama==0.2.2
+pydantic==2.10.4

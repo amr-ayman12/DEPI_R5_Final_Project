@@ -8,78 +8,36 @@ import unicodedata
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from pyspark.sql import DataFrame, SparkSession, Window
-from pyspark.sql import functions as F
-from pyspark.sql.types import (
-    ArrayType,
-    BooleanType,
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # project root -> `common`
+
+from pyspark.sql import DataFrame, SparkSession, Window  # noqa: E402
+from pyspark.sql import functions as F  # noqa: E402
+from pyspark.sql.types import (  # noqa: E402
     DateType,
-    DoubleType,
-    IntegerType,
-    LongType,
-    MapType,
     StringType,
     StructField,
     StructType,
     TimestampType,
 )
 
-###################### Schema ######################
-PAYLOAD_SCHEMA = StructType([
-    StructField("rating", DoubleType(), True),
-    StructField("title", StringType(), True),
-    StructField("text", StringType(), True),
-    StructField("images", ArrayType(MapType(StringType(), StringType())), True),
-    StructField("asin", StringType(), True),
-    StructField("parent_asin", StringType(), True),
-    StructField("user_id", StringType(), True),
-    StructField("timestamp", LongType(), True),
-    StructField("helpful_vote", IntegerType(), True),
-    StructField("verified_purchase", BooleanType(), True),
-])
+from common import config  # noqa: E402
+###################### Schema (shared contract: common/schemas.py) ######################
+from common.schemas import (  # noqa: E402,F401
+    PAYLOAD_SCHEMA,
+    SILVER_CLEAN_SCHEMA,
+    SILVER_PRODUCTS_SCHEMA,
+    SILVER_REJECTED_SCHEMA,
+)
 
+# Bronze with raw_payload already parsed into a struct (used by unit tests / fixtures).
+# On disk bronze stores raw_payload as JSON text (common.schemas.BRONZE_SCHEMA);
+# transform_bronze_to_silver accepts both.
 BRONZE_SCHEMA = StructType([
     StructField("source", StringType(), False),
     StructField("source_record_id", StringType(), False),
     StructField("raw_payload", PAYLOAD_SCHEMA, True),
     StructField("raw_text", StringType(), True),
     StructField("ingested_at", TimestampType(), False),
-    StructField("batch_id", StringType(), False),
-    StructField("ingest_date", DateType(), False),
-])
-
-SILVER_PRODUCTS_SCHEMA = StructType([
-    StructField("product_id", StringType(), False),
-    StructField("product_title", StringType(), False),
-    StructField("category", StringType(), False),
-    StructField("store", StringType(), True),
-    StructField("average_rating", DoubleType(), True),
-    StructField("rating_number", IntegerType(), True),
-    StructField("price", DoubleType(), True),
-])
-
-SILVER_CLEAN_SCHEMA = StructType([
-    StructField("feedback_id", StringType(), False),
-    StructField("source", StringType(), False),
-    StructField("source_record_id", StringType(), False),
-    StructField("product_id", StringType(), False),
-    StructField("category", StringType(), False),
-    StructField("user_id", StringType(), False),
-    StructField("review_date", DateType(), False),
-    StructField("rating", IntegerType(), False),
-    StructField("review_title", StringType(), True),
-    StructField("text_clean", StringType(), False),
-    StructField("text_hash", StringType(), False),
-    StructField("verified_purchase", BooleanType(), True),
-    StructField("helpful_vote", IntegerType(), True),
-    StructField("batch_id", StringType(), False),
-    StructField("ingest_date", DateType(), False),
-])
-
-SILVER_REJECTED_SCHEMA = StructType([
-    StructField("source", StringType(), False),
-    StructField("source_record_id", StringType(), False),
-    StructField("reason", StringType(), False),
     StructField("batch_id", StringType(), False),
     StructField("ingest_date", DateType(), False),
 ])
@@ -164,6 +122,7 @@ def build_products_df(spark: SparkSession, meta_path: Path) -> DataFrame:
         ("parent_asin", "string"),
         ("title", "string"),
         ("main_category", "string"),
+        ("categories", "array<string>"),
         ("store", "string"),
         ("average_rating", "double"),
         ("rating_number", "int"),
@@ -172,6 +131,7 @@ def build_products_df(spark: SparkSession, meta_path: Path) -> DataFrame:
         if col_name not in raw_meta.columns:
             raw_meta = raw_meta.withColumn(col_name, F.lit(None).cast(dtype))
 
+    main_category = F.coalesce(F.nullif(F.trim(F.col("main_category")), F.lit("")), F.lit("Unknown"))
     products = (
         raw_meta
         .filter(F.col("parent_asin").isNotNull() & (F.trim(F.col("parent_asin")) != ""))
@@ -181,10 +141,12 @@ def build_products_df(spark: SparkSession, meta_path: Path) -> DataFrame:
                 F.nullif(clean_text_udf(F.col("title")), F.lit("")),
                 F.lit("Untitled Product"),
             ).alias("product_title"),
+            main_category.alias("category"),
+            # Amazon sub-category (categories[1]); products without one keep the main category
             F.coalesce(
-                F.nullif(F.trim(F.col("main_category")), F.lit("")),
-                F.lit("Unknown"),
-            ).alias("category"),
+                F.nullif(F.trim(F.element_at(F.col("categories").cast("array<string>"), 2)), F.lit("")),
+                main_category,
+            ).alias("subcategory"),
             F.nullif(F.trim(F.col("store")), F.lit("")).alias("store"),
             F.col("average_rating").cast("double").alias("average_rating"),
             F.col("rating_number").cast("int").alias("rating_number"),
@@ -200,9 +162,13 @@ def transform_bronze_to_silver(
     bronze_df: DataFrame,
     products_df: DataFrame | None,
     run_date: date,
+    existing_ids_df: DataFrame | None = None,
 ) -> tuple[DataFrame, DataFrame, dict[str, int]]:
     """
     Validate, clean, and deduplicate a Bronze DataFrame for a given run_date.
+
+    existing_ids_df: feedback_id values already stored in OTHER Silver partitions; reviews
+    that match are counted as duplicates, so Silver stays unique across batches.
 
     Returns:
         (clean_df, rejected_df, metrics_dict)
@@ -335,10 +301,14 @@ def transform_bronze_to_silver(
     )
 
     ranked = valid_candidates.withColumn("_rn", F.row_number().over(dedup_window))
+    first_per_key = ranked.filter(F.col("_rn") == 1)
+    if existing_ids_df is not None:
+        first_per_key = first_per_key.join(
+            existing_ids_df.select("feedback_id").distinct(), "feedback_id", "left_anti"
+        )
 
     clean_df = (
-        ranked
-        .filter(F.col("_rn") == 1)
+        first_per_key
         .select(
             F.col("feedback_id"),
             F.col("source"),
@@ -361,10 +331,9 @@ def transform_bronze_to_silver(
         )
     )
 
+    clean_df = clean_df.cache()
     clean_count = clean_df.count()
     duplicate_count = raw_count - rejected_count - clean_count
-
-    evaluated.unpersist()
 
     metrics = {
         "raw": raw_count,
@@ -377,90 +346,113 @@ def transform_bronze_to_silver(
 
 
 #################### Entrypoint #################################
+def write_partition(df: DataFrame, path: str, run_date_str: str, expected: int) -> None:
+    """Replace only this run date's partition (dynamic overwrite), then verify the read-back."""
+    df.coalesce(1).write.mode("overwrite").partitionBy("ingest_date").parquet(path)
+    written = (
+        df.sparkSession.read.parquet(path)
+        .filter(F.col("ingest_date") == F.lit(run_date_str).cast("date"))
+        .count()
+    )
+    if written != expected:
+        raise RuntimeError(f"Read-back mismatch at {path}: expected {expected}, got {written}")
+    print(f"[INFO] Verified {written} rows at {path}/ingest_date={run_date_str}")
+
+
+def clear_partition(path: str, run_date_str: str) -> None:
+    """A rerun that now produces 0 rows must not leave the previous run's rows behind."""
+    import shutil
+    part = Path(path) / f"ingest_date={run_date_str}"
+    if part.exists():
+        shutil.rmtree(part)
+        print(f"[INFO] Removed stale partition {part}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Clean and deduplicate Bronze reviews into Silver Parquet")
     parser.add_argument("--date", required=True, help="Run date in YYYY-MM-DD format")
-    parser.add_argument("--bronze-path", default="/opt/project/data/bronze/feedback_raw", help="Bronze Parquet path")
-    parser.add_argument("--silver-path", default="/opt/project/data/silver", help="Silver output base directory")
+    parser.add_argument("--bronze-path", default=config.BRONZE_PATH, help="Bronze Parquet path")
+    parser.add_argument("--silver-path", default=config.SILVER_ROOT, help="Silver output base directory")
     parser.add_argument("--meta-path", default=None, help="Path to meta_Magazine_Subscriptions.jsonl")
+    parser.add_argument("--run-id", default=None)
     args = parser.parse_args()
+
+    from common.runlog import JobRun, default_run_id
+    from common.spark_session import get_spark
 
     run_date = date.fromisoformat(args.date)
     run_date_str = run_date.isoformat()
-
-    spark = (
-        SparkSession.builder
-        .appName(f"silver-cleaning-{run_date_str}")
-        .config("spark.sql.session.timeZone", "UTC")
-        .config("spark.sql.sources.partitionOverwriteMode", "dynamic")
-        .getOrCreate()
-    )
+    run_id = args.run_id or default_run_id("clean", run_date)
+    spark = get_spark(f"silver-cleaning-{run_date_str}")
 
     try:
-        bronze_base = Path(args.bronze_path)
-        partition_path = bronze_base / f"ingest_date={run_date_str}"
-        if not bronze_base.exists() or not partition_path.exists():
-            print(f"[INFO] No Bronze partition found at {partition_path}; nothing to clean.")
-            spark.stop()
-            return
+        with JobRun(spark, run_id, "clean", run_date) as run:
+            bronze_base = Path(args.bronze_path)
+            partition_path = bronze_base / f"ingest_date={run_date_str}"
+            clean_out = str(Path(args.silver_path) / "feedback_clean")
+            rejected_out = str(Path(args.silver_path) / "feedback_rejected")
+            if not bronze_base.exists() or not partition_path.exists():
+                print(f"[INFO] No Bronze partition found at {partition_path}; nothing to clean.")
+                clear_partition(clean_out, run_date_str)
+                clear_partition(rejected_out, run_date_str)
+                run.rows_in = run.rows_out = 0
+                return
 
-        bronze_df = (
-            spark.read.parquet(str(bronze_base))
-            .filter(F.col("ingest_date") == F.lit(run_date_str).cast("date"))
-        )
-
-        meta_file = resolve_meta_path(args.meta_path)
-        products_df = None
-        if meta_file is not None:
-            print(f"[INFO] Loading product catalog from {meta_file}")
-            products_df = build_products_df(spark, meta_file)
-            products_out = str(Path(args.silver_path) / "products")
-            products_df.write.mode("overwrite").parquet(products_out)
-            print(f"[INFO] Wrote {products_df.count()} products to {products_out}")
-        else:
-            print("[WARN] meta_Magazine_Subscriptions.jsonl not found; skipping unknown_product check.")
-
-        clean_df, rejected_df, metrics = transform_bronze_to_silver(bronze_df, products_df, run_date)
-
-        # Verify batch reconciliation invariant: raw == clean + rejected + duplicates
-        reconciled = metrics["clean"] + metrics["rejected"] + metrics["duplicates"]
-        if metrics["raw"] != reconciled:
-            raise RuntimeError(
-                f"Batch reconciliation mismatch: raw={metrics['raw']} != "
-                f"clean({metrics['clean']}) + rejected({metrics['rejected']}) + duplicates({metrics['duplicates']})"
-            )
-
-        print(
-            f"[INFO] Reconciliation passed for {run_date_str}: "
-            f"raw={metrics['raw']} | clean={metrics['clean']} | "
-            f"rejected={metrics['rejected']} | duplicates={metrics['duplicates']}"
-        )
-
-        clean_out = str(Path(args.silver_path) / "feedback_clean")
-        rejected_out = str(Path(args.silver_path) / "feedback_rejected")
-
-        if metrics["clean"] > 0:
-            clean_df.write.mode("overwrite").partitionBy("ingest_date").parquet(clean_out)
-            written_clean = (
-                spark.read.parquet(clean_out)
+            bronze_df = (
+                spark.read.parquet(str(bronze_base))
                 .filter(F.col("ingest_date") == F.lit(run_date_str).cast("date"))
-                .count()
             )
-            if written_clean != metrics["clean"]:
-                raise RuntimeError(f"Clean read-back mismatch: expected {metrics['clean']}, got {written_clean}")
-            print(f"[INFO] Verified {written_clean} clean rows at {clean_out}/ingest_date={run_date_str}")
 
-        if metrics["rejected"] > 0:
-            rejected_df.write.mode("overwrite").partitionBy("ingest_date").parquet(rejected_out)
-            written_rej = (
-                spark.read.parquet(rejected_out)
-                .filter(F.col("ingest_date") == F.lit(run_date_str).cast("date"))
-                .count()
+            meta_file = resolve_meta_path(args.meta_path or config.META_PATH)
+            products_df = None
+            if meta_file is not None:
+                print(f"[INFO] Loading product catalog from {meta_file}")
+                products_df = build_products_df(spark, meta_file).cache()
+                products_out = str(Path(args.silver_path) / "products")
+                products_df.coalesce(1).write.mode("overwrite").parquet(products_out)
+                print(f"[INFO] Wrote {products_df.count()} products to {products_out}")
+            else:
+                raise FileNotFoundError("meta_Magazine_Subscriptions.jsonl not found: cannot validate products")
+
+            # feedback_ids already in Silver from OTHER run dates -> cross-batch duplicates
+            existing_ids = None
+            if Path(clean_out).exists() and any(Path(clean_out).glob("ingest_date=*")):
+                existing_ids = (
+                    spark.read.parquet(clean_out)
+                    .filter(F.col("ingest_date") != F.lit(run_date_str).cast("date"))
+                    .select("feedback_id")
+                )
+
+            clean_df, rejected_df, metrics = transform_bronze_to_silver(
+                bronze_df, products_df, run_date, existing_ids
             )
-            if written_rej != metrics["rejected"]:
-                raise RuntimeError(f"Rejected read-back mismatch: expected {metrics['rejected']}, got {written_rej}")
-            print(f"[INFO] Verified {written_rej} rejected rows at {rejected_out}/ingest_date={run_date_str}")
 
+            # Verify batch reconciliation invariant: raw == clean + rejected + duplicates
+            reconciled = metrics["clean"] + metrics["rejected"] + metrics["duplicates"]
+            if metrics["raw"] != reconciled or metrics["duplicates"] < 0:
+                raise RuntimeError(
+                    f"Batch reconciliation mismatch: raw={metrics['raw']} != "
+                    f"clean({metrics['clean']}) + rejected({metrics['rejected']}) + duplicates({metrics['duplicates']})"
+                )
+            print(
+                f"[INFO] Reconciliation passed for {run_date_str}: "
+                f"raw={metrics['raw']} | clean={metrics['clean']} | "
+                f"rejected={metrics['rejected']} | duplicates={metrics['duplicates']}"
+            )
+            if metrics["rejected"]:
+                rejected_df.groupBy("reason").count().orderBy("reason").show(truncate=False)
+
+            if metrics["clean"] > 0:
+                write_partition(clean_df, clean_out, run_date_str, metrics["clean"])
+            else:
+                clear_partition(clean_out, run_date_str)
+            if metrics["rejected"] > 0:
+                write_partition(rejected_df, rejected_out, run_date_str, metrics["rejected"])
+            else:
+                clear_partition(rejected_out, run_date_str)
+
+            run.rows_in, run.rows_out = metrics["raw"], metrics["clean"]
+            run.details.update(metrics)
     except Exception as exc:
         print(f"[ERROR] Silver cleaning failed: {exc}", file=sys.stderr)
         spark.stop()

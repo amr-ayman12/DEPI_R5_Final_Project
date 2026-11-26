@@ -10,11 +10,7 @@ from jobs.enrich import with_sentiment
 from jobs.retry_failed import publish, retryable
 
 
-@pytest.fixture(scope="module")
-def spark():
-    session = SparkSession.builder.master("local[1]").appName("enrich-unit").getOrCreate()
-    yield session
-    session.stop()
+# the `spark` fixture comes from tests/conftest.py
 
 
 def test_sentiment_confidence_and_ties(spark):

@@ -1,18 +1,30 @@
-"""Retry one Gold batch on the shared local Parquet filesystem."""
+"""Retry job (Person 4): re-score the dead-letter records of one Gold batch.
+
+Reads gold/inference_failures for the batch, re-runs the model on the ORIGINAL Silver
+text for records with attempts < MAX_INFERENCE_ATTEMPTS (default 3), moves recovered
+records into gold/feedback_enriched (status='ok') and keeps the rest with attempts + 1.
+Both partitions are staged, validated and then swapped in, so a rerun cannot duplicate.
+
+Run: spark-submit jobs/retry_failed.py --date YYYY-MM-DD
+"""
 import argparse
+import sys
 from datetime import date
 from pathlib import Path
-from tempfile import mkdtemp
 from shutil import rmtree
+from tempfile import mkdtemp
 
-from pyspark.sql import SparkSession, functions as F
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # project root
 
-from jobs.enrich import DEFAULT_MODEL, with_sentiment
-from jobs.udf_test import SCHEMA, score_batches
+from pyspark.sql import SparkSession, functions as F  # noqa: E402
+
+from common import config  # noqa: E402
+from jobs.enrich import DEFAULT_MODEL, with_sentiment  # noqa: E402
+from jobs.udf_test import SCHEMA, score_batches  # noqa: E402
 
 
-def retryable(failures):
-    return failures.where(F.col("attempts") < 3)
+def retryable(failures, max_attempts=config.MAX_INFERENCE_ATTEMPTS):
+    return failures.where(F.col("attempts") < max_attempts)
 
 
 def publish(pairs, staging):
@@ -39,14 +51,14 @@ def retry(spark, run_date, silver_path, gold):
     failure_path = gold / "inference_failures" / f"batch_id={batch}"
     if not failure_path.exists():
         print("No failure partition.")
-        return
+        return {"attempted": 0, "recovered": 0, "still_failed": 0}
     # The partition directory supplies batch_id when readers open the table root.
     enriched = spark.read.parquet(str(enriched_path)).drop("batch_id")
     failures = spark.read.parquet(str(failure_path)).drop("batch_id")
     pending = retryable(failures)
     if not pending.take(1):
         print("No retryable failures.")
-        return
+        return {"attempted": 0, "recovered": 0, "still_failed": failures.count()}
     silver = (spark.read.parquet(silver_path)
               .where((F.col("ingest_date") == F.lit(run_date)) & (F.col("batch_id") == batch))
               .select("feedback_id", "text_clean"))
@@ -87,6 +99,7 @@ def retry(spark, run_date, silver_path, gold):
         publish([(enriched_path, gold_tmp), (failure_path, failures_tmp)], staging)
         rmtree(staging)
         print(f"Retry verified: attempted={attempted}, recovered={recovered_count}, still_failed={attempted - recovered_count}")
+        return {"attempted": attempted, "recovered": recovered_count, "still_failed": staged_failures.count()}
     finally:
         checks.unpersist()
 
@@ -94,15 +107,23 @@ def retry(spark, run_date, silver_path, gold):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", required=True, type=date.fromisoformat)
-    parser.add_argument("--silver-path", default="/opt/project/data/silver/feedback_clean")
-    parser.add_argument("--gold-path", type=Path, default=Path("/opt/project/data/gold"))
+    parser.add_argument("--silver-path", default=config.SILVER_CLEAN_PATH)
+    parser.add_argument("--gold-path", type=Path, default=Path(config.GOLD_ROOT))
+    parser.add_argument("--run-id", default=None)
     args = parser.parse_args()
-    spark = (SparkSession.builder.appName("retry-sentiment")
-             .config("spark.sql.session.timeZone", "UTC")
-             .config("spark.sql.execution.arrow.maxRecordsPerBatch", "500")
-             .getOrCreate())
+
+    from common.runlog import JobRun, default_run_id
+    from common.spark_session import get_spark
+
+    spark = get_spark("retry-sentiment", {
+        "spark.sql.execution.arrow.maxRecordsPerBatch": "500",
+        "spark.python.worker.reuse": "true",
+    })
     try:
-        retry(spark, args.date, args.silver_path, args.gold_path)
+        with JobRun(spark, args.run_id or default_run_id("retry", args.date), "retry_failed", args.date) as run:
+            stats = retry(spark, args.date, args.silver_path, args.gold_path)
+            run.rows_in, run.rows_out = stats["attempted"], stats["recovered"]
+            run.details.update(stats)
     finally:
         spark.stop()
 

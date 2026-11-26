@@ -5,7 +5,7 @@ from typing import Iterator
 import pandas as pd
 from pyspark.sql import SparkSession, functions as F, types as T
 
-MODEL_PATH = "/opt/project/models/roberta-sentiment"
+MODEL_PATH = os.environ.get("SENTIMENT_MODEL_PATH", "/models/roberta-sentiment")
 PROBABILITIES = ["prob_neg", "prob_neu", "prob_pos"]
 SCHEMA = T.StructType([
     *(T.StructField(name, T.DoubleType()) for name in PROBABILITIES),
@@ -20,7 +20,7 @@ def _load():
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-        torch.set_num_threads(1)
+        torch.set_num_threads(int(os.getenv("ENRICH_TORCH_THREADS", "1")))
         tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH, local_files_only=True)
         model = AutoModelForSequenceClassification.from_pretrained(
             MODEL_PATH, local_files_only=True
@@ -65,8 +65,9 @@ def score_batches(batches: Iterator[pd.Series]) -> Iterator[pd.DataFrame]:
                 probabilities = torch.softmax(model(**encoded).logits, dim=-1)
             return probabilities[:, columns].tolist()
 
-        for start in range(0, len(order), 8):
-            ids = order[start:start + 8]
+        batch_size = int(os.getenv("ENRICH_BATCH_SIZE", "16"))
+        for start in range(0, len(order), batch_size):
+            ids = order[start:start + batch_size]
             try:
                 rows = predict(ids)
             except Exception:

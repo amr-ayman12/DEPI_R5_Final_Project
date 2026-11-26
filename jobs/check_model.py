@@ -6,7 +6,7 @@ os.environ["HF_HUB_OFFLINE"] = "1"
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-MODEL_PATH = "/opt/project/models/roberta-sentiment"
+MODEL_PATH = os.environ.get("SENTIMENT_MODEL_PATH", "/models/roberta-sentiment")
 
 
 def main():

@@ -1,3 +1,12 @@
+"""Load the DB partition of the dataset into the source system (source_db.source.reviews).
+
+Generalised from the team's original loader (same columns, raw_line from the original
+JSONL file, loaded_at = source_updated_at so the JDBC watermark works). Idempotent:
+ON CONFLICT (review_id) DO UPDATE. --replace empties the table first (switching profiles).
+
+    python jobs/load_source_db.py --db-file source_data/db_source.jsonl
+"""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -5,12 +14,7 @@ from pathlib import Path
 import psycopg2
 from psycopg2.extras import Json, execute_values
 
-DB_SOURCE_FILE = Path("source_data") / "db_source.jsonl"
-ORIGINAL_FILE = Path("Magazine_Subscriptions.jsonl")
-
-# 1) نقرا الـ 1500 review
-with DB_SOURCE_FILE.open(encoding="utf-8") as f:
-    reviews = [json.loads(line) for line in f if line.strip()]
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def line_number_of(review):
@@ -18,63 +22,67 @@ def line_number_of(review):
     return int(review["source_record_id"].split("-")[1])
 
 
-# 2) نجيب السطر الأصلي (raw_line) من الملف الأصلي
-needed = {line_number_of(r) for r in reviews}
-last_needed = max(needed)
-original_lines = {}
-with ORIGINAL_FILE.open(encoding="utf-8") as f:
-    for number, line in enumerate(f, start=1):
-        if number in needed:
-            original_lines[number] = line.rstrip("\r\n")
-        if number >= last_needed:
-            break
+def build_rows(reviews, original_lines):
+    rows = []
+    for r in reviews:
+        images = r.get("images")
+        rows.append((
+            r["source_record_id"], r.get("rating"), r.get("title"), r.get("text"),
+            Json(images) if images is not None else None,
+            r.get("asin"), r.get("parent_asin"), r.get("user_id"), r.get("timestamp"),
+            r.get("helpful_vote"), r.get("verified_purchase"),
+            original_lines[line_number_of(r)],          # raw_line (exact original text)
+            r.get("source_updated_at"),                  # loaded_at
+        ))
+    return rows
 
-# 3) نجهز الصفوف بنفس ترتيب أعمدة الجدول
-rows = []
-for r in reviews:
-    images = r.get("images")
-    rows.append((
-        r["source_record_id"],                    # review_id
-        r.get("rating"),
-        r.get("title"),
-        r.get("text"),
-        Json(images) if images is not None else None,
-        r.get("asin"),
-        r.get("parent_asin"),
-        r.get("user_id"),
-        r.get("timestamp"),                       # timestamp_ms
-        r.get("helpful_vote"),
-        r.get("verified_purchase"),
-        original_lines[line_number_of(r)],        # raw_line
-        r.get("source_updated_at"),               # loaded_at
-    ))
 
 INSERT_SQL = """
 INSERT INTO source.reviews
     (review_id, rating, title, text, images, asin, parent_asin, user_id,
      timestamp_ms, helpful_vote, verified_purchase, raw_line, loaded_at)
 VALUES %s
-ON CONFLICT (review_id) DO NOTHING
+ON CONFLICT (review_id) DO UPDATE SET
+    rating = EXCLUDED.rating, title = EXCLUDED.title, text = EXCLUDED.text, images = EXCLUDED.images,
+    asin = EXCLUDED.asin, parent_asin = EXCLUDED.parent_asin, user_id = EXCLUDED.user_id,
+    timestamp_ms = EXCLUDED.timestamp_ms, helpful_vote = EXCLUDED.helpful_vote,
+    verified_purchase = EXCLUDED.verified_purchase, raw_line = EXCLUDED.raw_line, loaded_at = EXCLUDED.loaded_at
 """
 
-conn = psycopg2.connect(
-    host=os.environ.get("PG_HOST", "localhost"),
-    port=int(os.environ.get("PG_PORT", "5432")),
-    dbname=os.environ.get("PG_DB", "feedback"),
-    user=os.environ.get("PG_USER", "airflow"),
-    password=os.environ.get("PG_PASSWORD", "airflow"),
-)
 
-try:
-    with conn:  # بيعمل commit لو كله نجح، ويرجّع كل حاجة لو حصل error
-        with conn.cursor() as cur:
-            execute_values(cur, INSERT_SQL, rows)
-            print("Rows sent to the database:", len(rows))
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--db-file", type=Path, default=ROOT / "source_data" / "db_source.jsonl")
+    ap.add_argument("--original", type=Path, default=ROOT / "data" / "raw" / "Magazine_Subscriptions.jsonl")
+    ap.add_argument("--replace", action="store_true", help="delete existing rows first")
+    args = ap.parse_args()
 
-            cur.execute(
-                "SELECT count(*), min(review_id), max(review_id), "
-                "min(loaded_at), max(loaded_at) FROM source.reviews"
-            )
-            print("In source.reviews now:", cur.fetchone())
-finally:
-    conn.close()
+    with args.db_file.open(encoding="utf-8") as f:
+        reviews = [json.loads(line) for line in f if line.strip()]
+    needed = {line_number_of(r) for r in reviews}
+    original_lines = {}
+    with args.original.open(encoding="utf-8") as f:
+        for number, line in enumerate(f, start=1):
+            if number in needed:
+                original_lines[number] = line.rstrip("\r\n")
+            if number >= max(needed):
+                break
+
+    conn = psycopg2.connect(
+        host=os.environ.get("PG_HOST", "localhost"), port=int(os.environ.get("PG_PORT", "5432")),
+        dbname=os.environ.get("SOURCE_DB", "source_db"),
+        user=os.environ.get("PG_USER", "airflow"), password=os.environ.get("PG_PASSWORD", "airflow"),
+    )
+    try:
+        with conn, conn.cursor() as cur:   # one transaction
+            if args.replace:
+                cur.execute("DELETE FROM source.reviews")
+            execute_values(cur, INSERT_SQL, build_rows(reviews, original_lines), page_size=2000)
+            cur.execute("SELECT count(*), min(review_id), max(review_id), min(loaded_at), max(loaded_at) FROM source.reviews")
+            print("Rows sent:", len(reviews), "| source.reviews now:", cur.fetchone())
+    finally:
+        conn.close()
+
+
+if __name__ == "__main__":
+    main()

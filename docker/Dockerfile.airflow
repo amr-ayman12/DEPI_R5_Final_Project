@@ -1,22 +1,25 @@
-# Airflow + Java + PySpark (for SparkSubmitOperator / spark-submit)
+# Airflow + Java + PySpark (for SparkSubmitOperator / spark-submit in client mode).
 # Python 3.10 on purpose: must match the Python inside the Spark image,
 # otherwise pandas_udf fails with "different Python version in worker and driver".
 FROM apache/airflow:2.10.4-python3.10
 
 USER root
 RUN apt-get update \
- && apt-get install -y --no-install-recommends openjdk-17-jre-headless curl \
+ && apt-get install -y --no-install-recommends openjdk-17-jre-headless curl procps \
  && rm -rf /var/lib/apt/lists/* \
  && ln -s /usr/lib/jvm/java-17-openjdk-* /opt/java
 ENV JAVA_HOME=/opt/java
 
 USER airflow
 COPY requirements.txt /tmp/requirements.txt
+COPY requirements-llm.txt /tmp/requirements-llm.txt
 RUN pip install --no-cache-dir \
       "apache-airflow==2.10.4" \
       apache-airflow-providers-apache-spark==4.11.1 \
       pyspark==3.5.3 \
-      -r /tmp/requirements.txt
+      pytest==8.3.4 \
+      -r /tmp/requirements.txt \
+      -r /tmp/requirements-llm.txt
 
 # PostgreSQL JDBC driver for the Spark driver running inside this container
 RUN curl -fsSL -o "$(python -c 'import pyspark,os;print(os.path.dirname(pyspark.__file__))')/jars/postgresql-42.7.4.jar" \

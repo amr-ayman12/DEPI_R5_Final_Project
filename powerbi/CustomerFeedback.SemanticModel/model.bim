@@ -1,0 +1,489 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "fact_customer_feedback",
+        "columns": [
+          {
+            "name": "feedback_id",
+            "dataType": "string",
+            "sourceColumn": "feedback_id"
+          },
+          {
+            "name": "product_key",
+            "dataType": "int64",
+            "sourceColumn": "product_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category_key",
+            "dataType": "int64",
+            "sourceColumn": "category_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sentiment_key",
+            "dataType": "int64",
+            "sourceColumn": "sentiment_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source",
+            "dataType": "string",
+            "sourceColumn": "source"
+          },
+          {
+            "name": "source_record_id",
+            "dataType": "string",
+            "sourceColumn": "source_record_id"
+          },
+          {
+            "name": "rating",
+            "dataType": "int64",
+            "sourceColumn": "rating"
+          },
+          {
+            "name": "confidence",
+            "dataType": "double",
+            "sourceColumn": "confidence",
+            "formatString": "0.0%",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prob_neg",
+            "dataType": "double",
+            "sourceColumn": "prob_neg",
+            "formatString": "0.0%",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prob_neu",
+            "dataType": "double",
+            "sourceColumn": "prob_neu",
+            "formatString": "0.0%",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prob_pos",
+            "dataType": "double",
+            "sourceColumn": "prob_pos",
+            "formatString": "0.0%",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "model_name",
+            "dataType": "string",
+            "sourceColumn": "model_name"
+          },
+          {
+            "name": "processed_at",
+            "dataType": "dateTime",
+            "sourceColumn": "processed_at"
+          },
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id"
+          },
+          {
+            "name": "ingest_date",
+            "dataType": "dateTime",
+            "sourceColumn": "ingest_date",
+            "formatString": "Short Date"
+          },
+          {
+            "name": "verified_purchase",
+            "dataType": "boolean",
+            "sourceColumn": "verified_purchase"
+          },
+          {
+            "name": "helpful_vote",
+            "dataType": "int64",
+            "sourceColumn": "helpful_vote"
+          },
+          {
+            "name": "text_length",
+            "dataType": "int64",
+            "sourceColumn": "text_length",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_title",
+            "dataType": "string",
+            "sourceColumn": "review_title"
+          },
+          {
+            "name": "review_text",
+            "dataType": "string",
+            "sourceColumn": "review_text"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_customer_feedback-partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5432\", \"feedback\"),",
+                "    Data = Source{[Schema=\"dw\",Item=\"fact_customer_feedback\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Reviews",
+            "expression": "COUNTROWS('fact_customer_feedback')",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Positive Reviews",
+            "expression": "CALCULATE([Total Reviews], KEEPFILTERS(dim_sentiment[sentiment_label] = \"positive\"))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Negative Reviews",
+            "expression": "CALCULATE([Total Reviews], KEEPFILTERS(dim_sentiment[sentiment_label] = \"negative\"))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Neutral Reviews",
+            "expression": "CALCULATE([Total Reviews], KEEPFILTERS(dim_sentiment[sentiment_label] = \"neutral\"))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "All Sentiment Reviews",
+            "expression": "CALCULATE([Total Reviews], REMOVEFILTERS(dim_sentiment))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Positive %",
+            "expression": "DIVIDE([Positive Reviews], [All Sentiment Reviews])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Negative %",
+            "expression": "DIVIDE([Negative Reviews], [All Sentiment Reviews])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Neutral %",
+            "expression": "DIVIDE([Neutral Reviews], [All Sentiment Reviews])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Average Rating",
+            "expression": "AVERAGE('fact_customer_feedback'[rating])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Average Confidence",
+            "expression": "AVERAGE('fact_customer_feedback'[confidence])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Negative Rate (min 10 reviews)",
+            "expression": "IF([All Sentiment Reviews] >= 10, [Negative %])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "dim_product",
+        "columns": [
+          {
+            "name": "product_key",
+            "dataType": "int64",
+            "sourceColumn": "product_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name"
+          },
+          {
+            "name": "brand",
+            "dataType": "string",
+            "sourceColumn": "brand"
+          },
+          {
+            "name": "category_name",
+            "dataType": "string",
+            "sourceColumn": "category_name"
+          },
+          {
+            "name": "average_rating",
+            "dataType": "double",
+            "sourceColumn": "average_rating",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rating_number",
+            "dataType": "int64",
+            "sourceColumn": "rating_number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price",
+            "dataType": "double",
+            "sourceColumn": "price",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_product-partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5432\", \"feedback\"),",
+                "    Data = Source{[Schema=\"dw\",Item=\"dim_product\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "full_date",
+            "dataType": "dateTime",
+            "sourceColumn": "full_date",
+            "formatString": "Short Date",
+            "isKey": true
+          },
+          {
+            "name": "day",
+            "dataType": "int64",
+            "sourceColumn": "day",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "sortByColumn": "month"
+          },
+          {
+            "name": "quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "sortByColumn": "day_of_week"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "boolean",
+            "sourceColumn": "is_weekend"
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date-partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5432\", \"feedback\"),",
+                "    Data = Source{[Schema=\"dw\",Item=\"dim_date\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "dim_category",
+        "columns": [
+          {
+            "name": "category_key",
+            "dataType": "int64",
+            "sourceColumn": "category_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category_id",
+            "dataType": "string",
+            "sourceColumn": "category_id"
+          },
+          {
+            "name": "category_name",
+            "dataType": "string",
+            "sourceColumn": "category_name"
+          },
+          {
+            "name": "parent_category",
+            "dataType": "string",
+            "sourceColumn": "parent_category"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_category-partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5432\", \"feedback\"),",
+                "    Data = Source{[Schema=\"dw\",Item=\"dim_category\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_sentiment",
+        "columns": [
+          {
+            "name": "sentiment_key",
+            "dataType": "int64",
+            "sourceColumn": "sentiment_key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sentiment_label",
+            "dataType": "string",
+            "sourceColumn": "sentiment_label",
+            "sortByColumn": "sort_order"
+          },
+          {
+            "name": "sort_order",
+            "dataType": "int64",
+            "sourceColumn": "sort_order",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_sentiment-partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:5432\", \"feedback\"),",
+                "    Data = Source{[Schema=\"dw\",Item=\"dim_sentiment\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel_dim_product",
+        "fromTable": "fact_customer_feedback",
+        "fromColumn": "product_key",
+        "toTable": "dim_product",
+        "toColumn": "product_key"
+      },
+      {
+        "name": "rel_dim_date",
+        "fromTable": "fact_customer_feedback",
+        "fromColumn": "date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "rel_dim_category",
+        "fromTable": "fact_customer_feedback",
+        "fromColumn": "category_key",
+        "toTable": "dim_category",
+        "toColumn": "category_key"
+      },
+      {
+        "name": "rel_dim_sentiment",
+        "fromTable": "fact_customer_feedback",
+        "fromColumn": "sentiment_key",
+        "toTable": "dim_sentiment",
+        "toColumn": "sentiment_key"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"fact_customer_feedback\", \"dim_product\", \"dim_date\", \"dim_category\", \"dim_sentiment\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

@@ -1,16 +1,27 @@
-# Spark 3.5.3 (Ubuntu 22.04 => Python 3.10, same as the Airflow image)
+# Spark 3.5.3 (Ubuntu 22.04 => Python 3.10, same as the Airflow image, so pandas_udf
+# driver/worker Python versions match).
 FROM apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
 
 USER root
 COPY requirements.txt /tmp/requirements.txt
 RUN pip3 install --no-cache-dir -r /tmp/requirements.txt
 
-# Sentiment inference runs only on Spark workers.  Keep these dependencies out
-# of the shared requirements file so the Airflow image is not needlessly large.
-# The extra index selects PyTorch's CPU-only wheel rather than the CUDA build.
+# Sentiment inference runs on Spark executors. CPU-only PyTorch wheel (no CUDA download).
 RUN pip3 install --no-cache-dir \
     torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu && \
     pip3 install --no-cache-dir transformers==4.46.3 pytest==8.3.4
 
-# PostgreSQL JDBC driver (read source DB / write marts)
+# Optional LLM extension (LangChain + Pydantic -> Ollama) so the job can also run here.
+COPY requirements-llm.txt /tmp/requirements-llm.txt
+RUN pip3 install --no-cache-dir -r /tmp/requirements-llm.txt
+
+# PostgreSQL JDBC driver (read source DB / write warehouse)
 ADD --chmod=644 https://jdbc.postgresql.org/download/postgresql-42.7.4.jar /opt/spark/jars/postgresql-42.7.4.jar
+
+# Test-only extras: lets pytest import the mock API module inside this image
+RUN pip3 install --no-cache-dir fastapi==0.115.6 httpx==0.28.1
+
+ENV PYTHONPATH=/opt/project \
+    PYSPARK_PYTHON=python3 \
+    OMP_NUM_THREADS=1 \
+    TOKENIZERS_PARALLELISM=false

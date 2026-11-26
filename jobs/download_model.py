@@ -1,3 +1,4 @@
+import os
 """Pre-download the sentiment model into the shared Docker volume."""
 import argparse
 from pathlib import Path
@@ -10,7 +11,7 @@ DEFAULT_MODEL = "cardiffnlp/twitter-roberta-base-sentiment-latest"
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default=DEFAULT_MODEL)
-    parser.add_argument("--output", default="/opt/project/models/roberta-sentiment")
+    parser.add_argument("--output", default=os.environ.get("SENTIMENT_MODEL_PATH", "/models/roberta-sentiment"))
     args = parser.parse_args()
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
