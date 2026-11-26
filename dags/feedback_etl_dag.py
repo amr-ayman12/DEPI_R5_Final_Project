@@ -124,7 +124,8 @@ with DAG(
     dag_id="feedback_etl",
     description="CSV + Mock API + Source DB -> Bronze -> Silver -> Hugging Face -> Gold -> PostgreSQL star schema",
     start_date=datetime(2026, 11, 1),
-    schedule="@daily",
+    schedule=None,          # manual only: run it whenever you want, as many times a day as you want
+
     catchup=False,
     max_active_runs=1,
     default_args=default_args,

@@ -17,7 +17,7 @@
 | AI | enrich + retry | ربط بالـ config، guard للفشل الكامل، تصليح retry | HF RoBERTa + pandas_udf | ✅ | 70,920 prediction، 0 فشل |
 | Data Quality | مفيش | `dq_checks.py` 4 مراحل، 45 فحص → `dq.check_results` | PySpark | ✅ | 45/45 passed |
 | Star Schema | مفيش | dim_product/date/category/sentiment + fact + marts، load idempotent في transaction واحدة | PostgreSQL + Spark SQL | ✅ | fact = 70,920 = Gold ok |
-| Airflow | مفيش DAG | DAG يومي بـ SparkSubmitOperator (11 task + LLM اختياري) | Airflow 2.10.4 | ✅ | 8 runs ناجحة |
+| Airflow | مفيش DAG | DAG يدوي (بتشغله وقت ما تحب، أي عدد مرات) بـ SparkSubmitOperator (11 task + LLM اختياري) | Airflow 2.10.4 | ✅ | 8 runs ناجحة |
 | Streamlit | مفيش | داشبورد كامل بفلاتر | Streamlit + Plotly | ✅ | screenshots |
 | Power BI | مفيش | موديل + 4 علاقات + DAX + صفحتين، .pbix محفوظ | Power BI | ✅ | Refresh ناجح: 71K review، 69.72% positive، screenshots |
 | LLM (اختياري) | مفيش | llm_extract.py (LangChain+Pydantic+Ollama) | qwen2.5:1.5b | ✅ اتشغل على 30 review | جودة متوسطة |

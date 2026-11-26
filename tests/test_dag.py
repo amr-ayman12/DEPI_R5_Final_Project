@@ -10,7 +10,7 @@ def test_dag_imports_and_has_expected_order():
     bag = DagBag(dag_folder="/opt/project/dags", include_examples=False)
     assert not bag.import_errors, bag.import_errors
     dag = bag.get_dag("feedback_etl")
-    assert dag is not None and dag.schedule_interval == "@daily"
+    assert dag is not None and dag.schedule_interval is None   # manual triggers only
     order = ["check_sources", "ensure_database_schema", "ingest", "dq_bronze", "clean", "dq_silver",
              "enrich", "retry_failed", "dq_gold", "load_warehouse", "dq_warehouse"]
     for upstream, downstream in zip(order, order[1:]):

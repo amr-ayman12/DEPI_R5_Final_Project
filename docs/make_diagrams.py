@@ -48,7 +48,7 @@ def architecture():
         centers.append(x)
     for i in range(len(centers) - 1):
         arrow(ax, centers[i] + col_w, 5.2, centers[i + 1], 5.2)
-    box(ax, 0.3, 1.05, 17.1, 0.7, "Apache Airflow 2.10 — DAG feedback_etl (daily · SparkSubmitOperator):  check_sources → schema → ingest → DQ bronze → clean → DQ silver → enrich → retry → DQ gold → load warehouse → DQ warehouse  (+ optional llm_extract)",
+    box(ax, 0.3, 1.05, 17.1, 0.7, "Apache Airflow 2.10 — DAG feedback_etl (manual trigger · SparkSubmitOperator):  check_sources → schema → ingest → DQ bronze → clean → DQ silver → enrich → retry → DQ gold → load warehouse → DQ warehouse  (+ optional llm_extract)",
         fc="#E4EEFB", ec="#4A78B8", fs=7.6, bold=True)
     box(ax, 0.3, 0.15, 17.1, 0.7, "Docker Compose (project feedback-pipeline): postgres 16 · spark-master + spark-worker 3.5.3 (+worker-2 profile) · airflow webserver/scheduler · mock-api · dashboard · ollama (llm profile) · volumes lake / models / pgdata",
         fc="#EEF0F3", ec="#8A93A3", fs=7.8, bold=True)

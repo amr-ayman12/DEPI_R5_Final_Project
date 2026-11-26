@@ -36,5 +36,5 @@ flowchart LR
   SV -.-> DQ
   GD -.-> DQ
   DW -.-> DQ
-  AF[[Apache Airflow DAG feedback_etl<br/>SparkSubmitOperator · daily]] -.orchestrates.-> ING & CL & EN & RT & AG & DQ
+  AF[[Apache Airflow DAG feedback_etl<br/>SparkSubmitOperator · manual trigger]] -.orchestrates.-> ING & CL & EN & RT & AG & DQ
   DK[[Docker Compose: postgres · spark-master · spark-worker · airflow · mock-api · dashboard · ollama*]]
