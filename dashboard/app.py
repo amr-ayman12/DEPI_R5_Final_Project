@@ -57,10 +57,23 @@ st.markdown(f"""
   .st-key-years [data-testid="stButtonGroup"] button[kind="segmented_controlActive"] {{ color:{TEAL2}; background:transparent; box-shadow:none; font-weight:800; }}
   .st-key-topbar [data-testid="stPopover"] button {{ background:transparent; color:#DCE4F5; border:1.4px solid #5C6E9C; border-radius:999px; }}
   /* cards */
-  [class*="st-key-card"] {{ background:#FFFFFF; border-radius:22px; padding:16px 18px 10px; box-shadow:0 8px 22px rgba(30,42,74,.13); }}
+  [class*="st-key-card"] {{ background:#FFFFFF; border-radius:22px; padding:16px 0 10px; box-shadow:0 8px 22px rgba(30,42,74,.13); }}
   [class*="st-key-dark"] {{ background:linear-gradient(160deg,{NAVY2} 0%,{NAVY} 60%,#16203B 100%); border-radius:22px;
-      padding:16px 18px 10px; box-shadow:0 10px 26px rgba(16,24,48,.35); color:#fff; }}
+      padding:16px 0 10px; box-shadow:0 10px 26px rgba(16,24,48,.35); color:#fff; }}
   [class*="st-key-dark"] p, [class*="st-key-dark"] span, [class*="st-key-dark"] div {{ color:#fff; }}
+  /* Streamlit sizes children to the card's full width and ignores its padding -> keep them inside */
+  [class*="st-key-card"] > div, [class*="st-key-dark"] > div,
+  [class*="st-key-card"] [data-testid="stElementContainer"], [class*="st-key-dark"] [data-testid="stElementContainer"],
+  [class*="st-key-card"] [data-testid="stHorizontalBlock"], [class*="st-key-dark"] [data-testid="stHorizontalBlock"],
+  [class*="st-key-card"] .stMarkdown, [class*="st-key-dark"] .stMarkdown,
+  [class*="st-key-card"] [data-testid="stPlotlyChart"], [class*="st-key-dark"] [data-testid="stPlotlyChart"],
+  [class*="st-key-card"] [data-testid="stDataFrame"] {{
+      width:100% !important; max-width:100% !important; min-width:0 !important; }}
+  [class*="st-key-card"], [class*="st-key-dark"] {{ overflow:hidden; }}
+  [class*="st-key-card"] .stMarkdown, [class*="st-key-dark"] .stMarkdown {{ padding:0 18px; box-sizing:border-box; }}
+  [class*="st-key-card"] [data-testid="stHorizontalBlock"] .stMarkdown, [class*="st-key-dark"] [data-testid="stHorizontalBlock"] .stMarkdown {{ padding:0 6px; }}
+  [class*="st-key-card"] [data-testid="stHorizontalBlock"], [class*="st-key-dark"] [data-testid="stHorizontalBlock"] {{ padding:0 12px; box-sizing:border-box; }}
+  [class*="st-key-card"] [data-testid="stDataFrame"] {{ padding:0 14px; box-sizing:border-box; }}
   .ct {{ font-size:15.5px; font-weight:800; color:{INK}; margin:0 0 2px; }}
   .cs {{ font-size:11.5px; color:{MUTED}; margin:0 0 6px; }}
   .dt {{ font-size:15.5px; font-weight:800; color:#fff; margin:0 0 2px; }}
@@ -128,7 +141,7 @@ def fmt(n: float) -> str:
 
 def style(fig, dark=False, h=230, legend=False):
     fg = "#C9D4EE" if dark else MUTED
-    fig.update_layout(height=h, margin=dict(l=6, r=6, t=8, b=6), paper_bgcolor="rgba(0,0,0,0)",
+    fig.update_layout(height=h, margin=dict(l=18, r=18, t=8, b=6), paper_bgcolor="rgba(0,0,0,0)",
                       plot_bgcolor="rgba(0,0,0,0)", font=dict(family=FONT, size=11, color=fg),
                       showlegend=legend, legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0, font=dict(size=11, color=fg), bgcolor="rgba(0,0,0,0)"),
                       hoverlabel=dict(font_family=FONT))
@@ -292,7 +305,7 @@ with frame:
                                       font=dict(size=18, color=INK, family=FONT))
                     st.plotly_chart(style(cd, h=150), use_container_width=True, config=CFG)
                     st.markdown("<table class='legend' style='width:100%'>" + "".join(
-                        f"<tr><td><span class='dot' style='background:{pal[i]}'></span>{lab[:22]}</td><td style='text-align:right'>{v/total:.0%}</td>"
+                        f"<tr><td><span class='dot' style='background:{pal[i]}'></span>{short(lab) if len(lab) > 22 else lab}</td><td style='text-align:right'>{v/total:.0%}</td>"
                         f"<td style='text-align:right'><b>{v:,}</b></td></tr>" for i, (lab, v) in enumerate(zip(labels, vals))) + "</table>",
                         unsafe_allow_html=True)
 
