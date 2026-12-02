@@ -467,3 +467,1079 @@ File Path                              PID    Runtime      # DAGs    # Errors  L
 -------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
 /opt/project/dags/feedback_etl_dag.py                           1           0  0.17s           2026-12-02T22:15:36                      10
 ================================================================================
+[2026-12-02T22:16:23.819+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:16:23.833+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:16:31.895+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.33s           2026-12-02T22:16:06                      10
+================================================================================
+[2026-12-02T22:16:54.229+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:16:54.297+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:17:02.375+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.29s           2026-12-02T22:16:37                      10
+================================================================================
+[2026-12-02T22:17:24.567+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:17:24.593+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:17:32.674+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.19s           2026-12-02T22:17:07                      10
+================================================================================
+[2026-12-02T22:17:54.918+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:17:54.961+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:18:03.101+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.31s           2026-12-02T22:17:38                      10
+================================================================================
+[2026-12-02T22:18:25.445+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:18:25.466+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:18:33.583+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.94s           2026-12-02T22:18:09                      10
+================================================================================
+[2026-12-02T22:18:55.743+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:18:55.811+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:19:03.930+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.48s           2026-12-02T22:18:40                      10
+================================================================================
+[2026-12-02T22:19:26.067+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:19:26.220+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:19:34.297+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.67s           2026-12-02T22:19:10                      10
+================================================================================
+[2026-12-02T22:19:56.526+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:19:56.547+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:20:04.604+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.11s           2026-12-02T22:19:41                      10
+================================================================================
+[2026-12-02T22:20:26.900+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:20:26.918+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:20:34.969+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  3.24s           2026-12-02T22:20:15                      10
+================================================================================
+[2026-12-02T22:20:57.263+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:20:58.000+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:21:15.066+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  1.57s           2026-12-02T22:20:47                      10
+================================================================================
+[2026-12-02T22:21:27.299+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:21:31.328+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:21:47.458+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  2.75s           2026-12-02T22:21:21                      10
+================================================================================
+[2026-12-02T22:21:57.429+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:21:57.446+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:22:19.724+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.41s           2026-12-02T22:21:52                      10
+================================================================================
+[2026-12-02T22:22:27.522+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:22:27.588+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:22:51.874+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py   2946  29.47s            1           0  0.41s           2026-12-02T22:21:52                      10
+================================================================================
+[2026-12-02T22:22:57.934+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:23:00.844+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:23:12.968+0000] {manager.py:1366} ERROR - Processor for /opt/project/dags/feedback_etl_dag.py with PID 2946 started at 2026-12-02T22:22:22.405456+00:00 has timed out, killing it.
+[2026-12-02T22:23:22.486+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           0           1  50.56s          2026-12-02T22:23:12                       0
+================================================================================
+[2026-12-02T22:23:28.574+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:23:28.833+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:23:53.029+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  2.15s           2026-12-02T22:23:46                      10
+================================================================================
+[2026-12-02T22:23:59.062+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:23:59.079+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:24:23.439+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py   2978  7.03s             1           0  2.15s           2026-12-02T22:23:46                      10
+================================================================================
+[2026-12-02T22:24:33.160+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:24:33.201+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:25:03.420+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:25:03.577+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:25:03.670+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py   2978  47.27s            1           0  2.15s           2026-12-02T22:23:46                      10
+================================================================================
+[2026-12-02T22:25:06.710+0000] {manager.py:1366} ERROR - Processor for /opt/project/dags/feedback_etl_dag.py with PID 2978 started at 2026-12-02T22:24:16.404668+00:00 has timed out, killing it.
+[2026-12-02T22:25:34.229+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:25:34.309+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:25:34.319+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           0           1  50.31s          2026-12-02T22:25:06                       0
+================================================================================
+[2026-12-02T22:26:05.017+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:26:05.197+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:26:05.226+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.29s           2026-12-02T22:25:37                      10
+================================================================================
+[2026-12-02T22:26:35.597+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:26:35.718+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:26:35.807+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py   3018  27.45s            1           0  0.29s           2026-12-02T22:25:37                      10
+================================================================================
+[2026-12-02T22:27:05.853+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:27:05.869+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:27:05.880+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  40.43s          2026-12-02T22:26:48                      10
+================================================================================
+[2026-12-02T22:27:36.228+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:27:40.443+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:27:41.200+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  8.43s           2026-12-02T22:27:27                      10
+================================================================================
+[2026-12-02T22:28:06.389+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:28:08.875+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:28:11.718+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  11.36s          2026-12-02T22:28:09                      10
+================================================================================
+[2026-12-02T22:28:36.846+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:28:36.858+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:28:42.167+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.59s           2026-12-02T22:28:40                      10
+================================================================================
+[2026-12-02T22:29:07.403+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:29:07.436+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:29:12.738+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.12s           2026-12-02T22:29:10                      10
+================================================================================
+[2026-12-02T22:29:38.027+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:29:38.063+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:29:43.139+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.28s           2026-12-02T22:29:41                      10
+================================================================================
+[2026-12-02T22:30:08.296+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:30:08.314+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:30:13.634+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.32s           2026-12-02T22:30:11                      10
+================================================================================
+[2026-12-02T22:30:38.800+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:30:38.819+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:30:44.138+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.22s           2026-12-02T22:30:42                      10
+================================================================================
+[2026-12-02T22:31:09.425+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:31:09.443+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:31:14.524+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.12s           2026-12-02T22:31:12                      10
+================================================================================
+[2026-12-02T22:31:39.669+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:31:39.911+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:31:44.995+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.11s           2026-12-02T22:31:43                      10
+================================================================================
+[2026-12-02T22:32:10.186+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:32:10.258+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:32:15.348+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.14s           2026-12-02T22:32:13                      10
+================================================================================
+[2026-12-02T22:32:40.484+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:32:40.505+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:32:45.608+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.13s           2026-12-02T22:32:43                      10
+================================================================================
+[2026-12-02T22:33:10.752+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:33:10.768+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:33:15.860+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.11s           2026-12-02T22:33:13                      10
+================================================================================
+[2026-12-02T22:33:41.014+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:33:41.031+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:33:46.100+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.13s           2026-12-02T22:33:44                      10
+================================================================================
+[2026-12-02T22:34:11.259+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:34:11.277+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:34:16.329+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.12s           2026-12-02T22:34:14                      10
+================================================================================
+[2026-12-02T22:34:41.491+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:34:41.507+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:34:46.555+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.12s           2026-12-02T22:34:44                      10
+================================================================================
+[2026-12-02T22:35:11.743+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:35:11.765+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:35:16.881+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.12s           2026-12-02T22:35:14                      10
+================================================================================
+[2026-12-02T22:35:42.042+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:35:42.088+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:35:47.197+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.21s           2026-12-02T22:35:45                      10
+================================================================================
+[2026-12-02T22:36:12.459+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:36:12.479+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:36:17.567+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.13s           2026-12-02T22:36:15                      10
+================================================================================
+[2026-12-02T22:36:42.843+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:36:43.686+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:36:47.740+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.44s           2026-12-02T22:36:46                      10
+================================================================================
+[2026-12-02T22:37:12.984+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:37:13.061+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:37:17.856+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.66s           2026-12-02T22:37:16                      10
+================================================================================
+[2026-12-02T22:37:43.117+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:37:43.135+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:37:48.192+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.45s           2026-12-02T22:37:47                      10
+================================================================================
+[2026-12-02T22:38:13.668+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:38:14.035+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:38:18.241+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py   3305  0.01s             1           0  0.45s           2026-12-02T22:37:47                      10
+================================================================================
+[2026-12-02T22:38:43.813+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:38:43.835+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:38:48.675+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py   3318  0.00s             1           0  0.37s           2026-12-02T22:38:18                      10
+================================================================================
+[2026-12-02T22:39:14.313+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:39:14.626+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:39:18.681+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.50s           2026-12-02T22:38:49                      10
+================================================================================
+[2026-12-02T22:39:44.811+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:39:44.836+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:39:48.903+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.24s           2026-12-02T22:39:19                      10
+================================================================================
+[2026-12-02T22:40:14.888+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:40:14.904+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:40:18.942+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.39s           2026-12-02T22:39:50                      10
+================================================================================
+[2026-12-02T22:40:45.445+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:40:46.573+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:40:49.610+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.42s           2026-12-02T22:40:21                      10
+================================================================================
+[2026-12-02T22:41:16.000+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:41:16.242+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:41:20.301+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.22s           2026-12-02T22:40:51                      10
+================================================================================
+[2026-12-02T22:41:46.628+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:41:46.692+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:41:50.747+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.44s           2026-12-02T22:41:22                      10
+================================================================================
+[2026-12-02T22:42:16.775+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:42:17.053+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:42:21.110+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.67s           2026-12-02T22:41:53                      10
+================================================================================
+[2026-12-02T22:42:47.632+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:42:47.647+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:42:51.687+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.73s           2026-12-02T22:42:25                      10
+================================================================================
+[2026-12-02T22:43:18.063+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:43:18.157+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:43:22.197+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.32s           2026-12-02T22:42:56                      10
+================================================================================
+[2026-12-02T22:43:48.175+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:43:48.245+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:43:52.298+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.46s           2026-12-02T22:43:26                      10
+================================================================================
+[2026-12-02T22:44:18.406+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:44:18.959+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:44:23.032+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.14s           2026-12-02T22:43:57                      10
+================================================================================
+[2026-12-02T22:44:48.838+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:44:48.875+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:44:53.931+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  2.13s           2026-12-02T22:44:29                      10
+================================================================================
+[2026-12-02T22:45:19.197+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:45:19.224+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:45:24.269+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.34s           2026-12-02T22:45:00                      10
+================================================================================
+[2026-12-02T22:45:49.559+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:45:49.584+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:45:54.630+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.14s           2026-12-02T22:45:30                      10
+================================================================================
+[2026-12-02T22:46:19.929+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:46:19.947+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:46:24.986+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.13s           2026-12-02T22:46:00                      10
+================================================================================
+[2026-12-02T22:46:50.233+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:46:50.288+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:46:55.366+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.16s           2026-12-02T22:46:31                      10
+================================================================================
+[2026-12-02T22:47:20.739+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:47:20.990+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:47:26.148+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.16s           2026-12-02T22:47:01                      10
+================================================================================
+[2026-12-02T22:47:51.414+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:47:51.500+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:47:56.566+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.16s           2026-12-02T22:47:32                      10
+================================================================================
+[2026-12-02T22:48:21.827+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:48:21.962+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:48:27.039+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.17s           2026-12-02T22:48:02                      10
+================================================================================
+[2026-12-02T22:48:52.385+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:48:52.565+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:48:57.657+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.28s           2026-12-02T22:48:33                      10
+================================================================================
+[2026-12-02T22:49:22.935+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:49:23.019+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:49:28.138+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.19s           2026-12-02T22:49:03                      10
+================================================================================
+[2026-12-02T22:49:53.429+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:49:53.461+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:49:58.515+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.13s           2026-12-02T22:49:34                      10
+================================================================================
+[2026-12-02T22:50:23.773+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:50:23.888+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:50:28.988+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.17s           2026-12-02T22:50:04                      10
+================================================================================
+[2026-12-02T22:50:54.256+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:50:54.374+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:50:59.502+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.23s           2026-12-02T22:50:35                      10
+================================================================================
+[2026-12-02T22:51:24.798+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:51:24.866+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:51:29.944+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.13s           2026-12-02T22:51:05                      10
+================================================================================
+[2026-12-02T22:51:55.253+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:51:55.279+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:52:00.325+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.16s           2026-12-02T22:51:36                      10
+================================================================================
+[2026-12-02T22:52:25.703+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:52:25.753+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:52:30.809+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.22s           2026-12-02T22:52:06                      10
+================================================================================
+[2026-12-02T22:52:56.067+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:52:56.186+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:53:01.275+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.16s           2026-12-02T22:52:37                      10
+================================================================================
+[2026-12-02T22:53:26.624+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:53:26.808+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:53:31.876+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.20s           2026-12-02T22:53:07                      10
+================================================================================
+[2026-12-02T22:53:57.228+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:53:57.288+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:54:02.347+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.24s           2026-12-02T22:53:38                      10
+================================================================================
+[2026-12-02T22:54:27.721+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:54:27.817+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:54:32.887+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.21s           2026-12-02T22:54:08                      10
+================================================================================
+[2026-12-02T22:54:58.144+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:54:58.209+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:55:03.263+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.13s           2026-12-02T22:54:39                      10
+================================================================================
+[2026-12-02T22:55:28.545+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:55:28.700+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:55:33.808+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.24s           2026-12-02T22:55:09                      10
+================================================================================
+[2026-12-02T22:55:59.132+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:55:59.222+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:56:04.298+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.15s           2026-12-02T22:55:40                      10
+================================================================================
+[2026-12-02T22:56:29.606+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:56:29.686+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:56:34.804+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.19s           2026-12-02T22:56:10                      10
+================================================================================
+[2026-12-02T22:57:00.046+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:57:00.097+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:57:05.169+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.25s           2026-12-02T22:56:41                      10
+================================================================================
+[2026-12-02T22:57:30.665+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:57:30.735+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:57:35.863+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.22s           2026-12-02T22:57:11                      10
+================================================================================
+[2026-12-02T22:58:01.119+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:58:01.178+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:58:06.244+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.22s           2026-12-02T22:57:42                      10
+================================================================================
+[2026-12-02T22:58:31.654+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:58:31.718+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:58:36.790+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.21s           2026-12-02T22:58:12                      10
+================================================================================
+[2026-12-02T22:59:02.158+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:59:02.314+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:59:07.408+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.27s           2026-12-02T22:58:43                      10
+================================================================================
+[2026-12-02T22:59:32.731+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T22:59:32.777+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T22:59:37.898+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.21s           2026-12-02T22:59:13                      10
+================================================================================
+[2026-12-02T23:00:03.210+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:00:03.308+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:00:08.414+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.26s           2026-12-02T22:59:44                      10
+================================================================================
+[2026-12-02T23:00:33.948+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:00:34.047+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:00:39.184+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.25s           2026-12-02T23:00:14                      10
+================================================================================
+[2026-12-02T23:01:04.449+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:01:04.464+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:21:23.974+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:21:24.387+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:21:27.935+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.61s           2026-12-02T23:21:25                      10
+================================================================================
+[2026-12-02T23:21:54.213+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:21:54.474+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:21:58.717+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.42s           2026-12-02T23:21:56                      10
+================================================================================
+[2026-12-02T23:22:24.492+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:22:24.598+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:22:28.733+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.34s           2026-12-02T23:22:26                      10
+================================================================================
+[2026-12-02T23:22:55.053+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:22:55.098+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:22:59.213+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.25s           2026-12-02T23:22:57                      10
+================================================================================
+[2026-12-02T23:23:25.533+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:23:25.634+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:23:29.860+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.34s           2026-12-02T23:23:28                      10
+================================================================================
+[2026-12-02T23:23:56.158+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:23:56.227+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:24:00.490+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.33s           2026-12-02T23:23:58                      10
+================================================================================
+[2026-12-02T23:24:26.768+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:24:26.789+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:24:30.845+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.12s           2026-12-02T23:24:28                      10
+================================================================================
+[2026-12-02T23:24:57.110+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:24:57.171+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:25:01.328+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.30s           2026-12-02T23:24:59                      10
+================================================================================
+[2026-12-02T23:25:27.634+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:25:27.735+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:25:32.014+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.45s           2026-12-02T23:25:30                      10
+================================================================================
+[2026-12-02T23:25:57.697+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:25:57.792+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:26:02.918+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.43s           2026-12-02T23:26:00                      10
+================================================================================
+[2026-12-02T23:26:28.222+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:26:28.296+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:26:33.493+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.31s           2026-12-02T23:26:31                      10
+================================================================================
+[2026-12-02T23:26:58.773+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:26:58.814+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:27:04.123+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.31s           2026-12-02T23:27:02                      10
+================================================================================
+[2026-12-02T23:27:29.420+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:27:29.466+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:27:34.607+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.28s           2026-12-02T23:27:32                      10
+================================================================================
+[2026-12-02T23:27:59.931+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:28:00.023+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:28:05.193+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.37s           2026-12-02T23:28:03                      10
+================================================================================
+[2026-12-02T23:28:30.536+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:28:30.659+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:28:35.960+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.29s           2026-12-02T23:28:34                      10
+================================================================================
+[2026-12-02T23:29:01.268+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:29:01.321+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:29:06.545+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.27s           2026-12-02T23:29:04                      10
+================================================================================
+[2026-12-02T23:29:31.952+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:29:32.080+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:29:36.632+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.38s           2026-12-02T23:29:35                      10
+================================================================================
+[2026-12-02T23:30:01.980+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:30:02.063+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:30:06.730+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.40s           2026-12-02T23:30:06                      10
+================================================================================
+[2026-12-02T23:30:32.059+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:30:32.136+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:30:37.530+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.34s           2026-12-02T23:30:36                      10
+================================================================================
+[2026-12-02T23:31:02.849+0000] {manager.py:821} INFO - Searching for files in /opt/project/dags
+[2026-12-02T23:31:03.003+0000] {manager.py:824} INFO - There are 1 files in /opt/project/dags
+[2026-12-02T23:31:08.214+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                              PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/project/dags/feedback_etl_dag.py                           1           0  0.28s           2026-12-02T23:31:07                      10
+================================================================================
