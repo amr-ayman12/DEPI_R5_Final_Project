@@ -110,6 +110,64 @@ def build_model(server: str, database: str) -> dict:
     }
 
 
+
+# ----------------------------------------------------------------------------- design (same palette as the Streamlit app)
+NAVY, NAVY2, INK = "#1E2A4A", "#2A3A63", "#1B2440"
+TEAL, TEAL2, BLUE, SLATE, NEU = "#1FB5C6", "#4FD8E0", "#3B82C4", "#3C4A6E", "#5B6B95"
+PAGE_BG, OUTSPACE, MUTED = "#C9D2E1", "#8A98B2", "#8A94A8"
+THEME_NAME = "AwsFeedbackTheme"
+LOGO_NAME = "aws_logo.png"
+
+
+def build_theme() -> dict:
+    """Power BI custom theme: sentiment colours follow sort_order (negative, neutral, positive)."""
+    white = {"solid": {"color": "#FFFFFF"}}
+    return {
+        "name": THEME_NAME,
+        "dataColors": [NAVY, NEU, TEAL, BLUE, TEAL2, SLATE, "#B6C0D3", "#7FA7D9"],
+        "background": "#FFFFFF", "foreground": INK, "tableAccent": TEAL,
+        "good": TEAL, "neutral": NEU, "bad": NAVY,
+        "textClasses": {
+            "callout": {"fontSize": 24, "fontFace": "Segoe UI Semibold", "color": INK},
+            "title": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": INK},
+            "header": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": INK},
+            "label": {"fontSize": 10, "fontFace": "Segoe UI", "color": MUTED},
+        },
+        "visualStyles": {
+            "*": {"*": {
+                "background": [{"show": True, "color": white, "transparency": 0}],
+                "border": [{"show": True, "color": white, "radius": 16}],
+                "dropShadow": [{"show": True, "color": {"solid": {"color": NAVY}}, "transparency": 82,
+                                "position": "Outer", "preset": "Custom", "shadowSpread": 1, "shadowBlur": 12,
+                                "angle": 90, "shadowDistance": 4}],
+                "title": [{"show": True, "fontColor": {"solid": {"color": INK}}, "fontSize": 12, "bold": True}],
+                "padding": [{"top": 10, "bottom": 8, "left": 12, "right": 12}],
+            }},
+            "page": {"*": {
+                "background": [{"color": {"solid": {"color": PAGE_BG}}, "transparency": 0}],
+                "outspace": [{"color": {"solid": {"color": OUTSPACE}}, "transparency": 0}],
+            }},
+        },
+    }
+
+
+def write_logo(path: Path) -> None:
+    """AWS-style wordmark (white 'aws' + orange smile) on a transparent background."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Arc, FancyArrowPatch  # noqa: F401
+
+    fig = plt.figure(figsize=(2.4, 1.44), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 120); ax.set_ylim(0, 72); ax.axis("off")
+    ax.text(60, 40, "aws", ha="center", va="center", fontsize=44, fontweight="bold", color="white", family="DejaVu Sans")
+    ax.add_patch(Arc((60, 30), 92, 34, theta1=200, theta2=340, lw=5, color="#FF9900"))
+    ax.plot([96, 105, 99], [21, 25, 31], color="#FF9900", lw=5, solid_capstyle="round", solid_joinstyle="round")
+    fig.savefig(path, transparent=True)
+    plt.close(fig)
+
+
 # ----------------------------------------------------------------------------- report
 ALIAS = {F: "f", "dim_product": "p", "dim_date": "d", "dim_category": "c", "dim_sentiment": "s"}
 
@@ -123,7 +181,88 @@ def lit(v):
     return {"expr": {"Literal": {"Value": v}}}
 
 
-def visual(vtype: str, x, y, w, h, roles: dict, title: str | None = None, order_by=None, objects=None, z=0):
+def color(c):
+    return {"solid": {"color": lit(f"'{c}'")}}
+
+
+def container_style(title: str | None, dark: bool, slicer: bool = False) -> dict:
+    bg = NAVY if dark else "#FFFFFF"
+    vc = {
+        "background": [{"properties": {"show": lit("true"), "color": color(bg), "transparency": lit("0D")}}],
+        "border": [{"properties": {"show": lit("true"), "color": color(bg), "radius": lit("16D")}}],
+        "dropShadow": [{"properties": {"show": lit("true"), "color": color(NAVY), "transparency": lit("82D"),
+                                       "position": lit("'Outer'"), "preset": lit("'Custom'"), "shadowBlur": lit("12D"),
+                                       "shadowDistance": lit("4D"), "angle": lit("90D")}}],
+        "padding": [{"properties": {"top": lit("10D"), "bottom": lit("8D"), "left": lit("12D"), "right": lit("12D")}}],
+    }
+    if title:
+        vc["title"] = [{"properties": {"show": lit("true"), "text": lit(f"'{title}'"), "bold": lit("true"),
+                                       "fontSize": lit("12D"), "fontColor": color("#FFFFFF" if dark else INK)}}]
+    return vc
+
+
+SENT_COLORS = {"positive": TEAL, "neutral": NEU, "negative": NAVY}
+
+
+def sentiment_colors(dark: bool = False) -> list:
+    """Per-category dataPoint colours keyed on dim_sentiment[sentiment_label]."""
+    pal = dict(SENT_COLORS, negative="#FF7A90", positive=TEAL2) if dark else SENT_COLORS
+    out = []
+    for label, c in pal.items():
+        out.append({"properties": {"fill": color(c)}, "selector": {"data": [{"scopeId": {"Comparison": {
+            "ComparisonKind": 0,
+            "Left": {"Column": {"Expression": {"SourceRef": {"Entity": "dim_sentiment"}}, "Property": "sentiment_label"}},
+            "Right": {"Literal": {"Value": f"\u0027{label}\u0027"}}}}}]}})
+    return out
+
+
+def dark_objects(vtype: str) -> dict:
+    """White labels/axes/legend for charts on a navy card."""
+    w = color("#DCE4F5")
+    obj = {"legend": [{"properties": {"labelColor": w}}]}
+    if vtype == "card":
+        return {"labels": [{"properties": {"color": color("#FFFFFF"), "fontSize": lit("20D")}}],
+                "categoryLabels": [{"properties": {"show": lit("false")}}]}
+    obj["categoryAxis"] = [{"properties": {"labelColor": w}}]
+    obj["valueAxis"] = [{"properties": {"labelColor": w, "gridlineColor": color("#3C4A6E")}}]
+    return obj
+
+
+PRETTY = {"sentiment_label": "Sentiment", "product_name": "Product", "category_name": "Category", "year": "Year",
+          "full_date": "Review date", "Total Reviews": "Reviews", "Negative %": "Negative rate",
+          "Negative Rate (min 10 reviews)": "Negative rate", "Negative Reviews": "Negative", "Average Rating": "Avg rating"}
+
+
+def merge_objects(*dicts) -> dict:
+    """Merge Power BI object dicts; properties of the first (unselected) entry are combined."""
+    out: dict = {}
+    for d in dicts:
+        for key, entries in (d or {}).items():
+            if key not in out:
+                out[key] = [dict(e) for e in entries]
+                continue
+            base = out[key][0]
+            base["properties"] = {**base.get("properties", {}), **entries[0].get("properties", {})}
+    return out
+
+
+def default_objects(vtype: str) -> dict:
+    """Readable defaults: no raw field names as axis/legend titles, tidy labels."""
+    off = lit("false")
+    if vtype == "slicer":
+        return {"header": [{"properties": {"show": off}}]}
+    if vtype in ("card", "tableEx"):
+        return {}
+    if vtype == "donutChart":
+        return {"legend": [{"properties": {"showTitle": off, "position": lit("'Bottom'")}}],
+                "labels": [{"properties": {"labelStyle": lit("'Percent of total'")}}]}
+    return {"legend": [{"properties": {"showTitle": off, "position": lit("'Top'")}}],
+            "categoryAxis": [{"properties": {"showAxisTitle": off}}],
+            "valueAxis": [{"properties": {"showAxisTitle": off}}]}
+
+
+def visual(vtype: str, x, y, w, h, roles: dict, title: str | None = None, order_by=None, objects=None, z=0,
+           dark=False, colors_by_sentiment=False):
     """roles: {"Category": [("col"|"m", table, prop)], ...}"""
     select, projections, used = [], {}, set()
     for role, items in roles.items():
@@ -141,85 +280,126 @@ def visual(vtype: str, x, y, w, h, roles: dict, title: str | None = None, order_
             "Expression": {"SourceRef": {"Source": ALIAS[table]}}, "Property": prop}}}]
         if table not in used:
             query["From"].append({"Name": ALIAS[table], "Entity": table, "Type": 0})
-    sv = {"visualType": vtype, "projections": projections, "prototypeQuery": query, "drillFilterOtherVisuals": True}
-    if objects:
-        sv["objects"] = objects
-    vc = {}
-    if title:
-        vc["title"] = [{"properties": {"show": lit("true"), "text": lit(f"'{title}'")}}]
-    if vtype != "slicer":
-        vc["background"] = [{"properties": {"show": lit("true")}}]
-        vc["border"] = [{"properties": {"show": lit("true"), "color": {"solid": {"color": lit("'#E3E6EA'")}}, "radius": lit("8D")}}]
-    sv["vcObjects"] = vc
-    name = uuid.uuid4().hex[:20]
-    cfg = {"name": name, "layouts": [{"id": 0, "position": {"x": x, "y": y, "z": z, "width": w, "height": h}}],
+    sv = {"visualType": vtype, "projections": projections, "prototypeQuery": query, "drillFilterOtherVisuals": True,
+          "columnProperties": {s["Name"]: {"displayName": PRETTY[s["Name"].split(".", 1)[1]]}
+                               for s in select if s["Name"].split(".", 1)[1] in PRETTY}}
+    objs = merge_objects(default_objects(vtype), objects, dark_objects(vtype) if dark else None)
+    if colors_by_sentiment:
+        objs["dataPoint"] = sentiment_colors(dark)
+    if objs:
+        sv["objects"] = objs
+    sv["vcObjects"] = container_style(title, dark, vtype == "slicer")
+    cfg = {"name": uuid.uuid4().hex[:20], "layouts": [{"id": 0, "position": {"x": x, "y": y, "z": z, "width": w, "height": h}}],
            "singleVisual": sv}
     return {"x": x, "y": y, "z": z, "width": w, "height": h, "config": json.dumps(cfg), "filters": "[]"}
 
 
-def textbox(x, y, w, h, text, size="20pt", bold=True):
-    cfg = {"name": uuid.uuid4().hex[:20], "layouts": [{"id": 0, "position": {"x": x, "y": y, "z": 0, "width": w, "height": h}}],
-           "singleVisual": {"visualType": "textbox", "drillFilterOtherVisuals": True, "objects": {"general": [{"properties": {
-               "paragraphs": [{"textRuns": [{"value": text, "textStyle": {"fontSize": size, "fontWeight": "bold" if bold else "normal"}}]}]}}]}}}
-    return {"x": x, "y": y, "z": 0, "width": w, "height": h, "config": json.dumps(cfg), "filters": "[]"}
+def header(title: str, subtitle: str) -> list:
+    """Navy top bar (textbox with navy background) + AWS logo image."""
+    runs = [{"textRuns": [{"value": title, "textStyle": {"fontSize": "16pt", "fontWeight": "bold", "color": "#FFFFFF"}}]},
+            {"textRuns": [{"value": subtitle, "textStyle": {"fontSize": "9pt", "color": "#AFC0DE"}}]}]
+    bar = {"name": uuid.uuid4().hex[:20], "layouts": [{"id": 0, "position": {"x": 0, "y": 0, "z": 0, "width": 1280, "height": 64}}],
+           "singleVisual": {"visualType": "textbox", "drillFilterOtherVisuals": True,
+                            "objects": {"general": [{"properties": {"paragraphs": runs}}]},
+                            "vcObjects": {"background": [{"properties": {"show": lit("true"), "color": color(NAVY), "transparency": lit("0D")}}],
+                                          "border": [{"properties": {"show": lit("false")}}],
+                                          "dropShadow": [{"properties": {"show": lit("false")}}],
+                                          "padding": [{"properties": {"top": lit("8D"), "left": lit("104D")}}]}}}
+    logo = {"name": uuid.uuid4().hex[:20], "layouts": [{"id": 0, "position": {"x": 22, "y": 8, "z": 10, "width": 80, "height": 48}}],
+            "singleVisual": {"visualType": "image", "drillFilterOtherVisuals": True,
+                             "objects": {"general": [{"properties": {"imageUrl": {"expr": {"ResourcePackageItem": {
+                                 "PackageName": "RegisteredResources", "PackageType": 1, "ItemName": LOGO_NAME}}}}}],
+                                         "imageScaling": [{"properties": {"imageScalingType": lit("'Fit'")}}]},
+                             "vcObjects": {"background": [{"properties": {"show": lit("false")}}],
+                                           "border": [{"properties": {"show": lit("false")}}],
+                                           "dropShadow": [{"properties": {"show": lit("false")}}],
+                                           "padding": [{"properties": {"top": lit("0D"), "bottom": lit("0D"), "left": lit("0D"), "right": lit("0D")}}]}}}
+    return [{"x": 0, "y": 0, "z": 0, "width": 1280, "height": 64, "config": json.dumps(bar), "filters": "[]"},
+            {"x": 22, "y": 8, "z": 10, "width": 80, "height": 48, "config": json.dumps(logo), "filters": "[]"}]
 
 
 def slicers(y):
-    date_mode = {"data": [{"properties": {"mode": lit("'Between'")}}]}
     dropdown = {"data": [{"properties": {"mode": lit("'Dropdown'")}}]}
     return [
-        visual("slicer", 20, y, 300, 70, {"Values": [("col", "dim_date", "full_date")]}, "Review date", objects=date_mode),
-        visual("slicer", 335, y, 300, 70, {"Values": [("col", "dim_product", "product_name")]}, "Product", objects=dropdown),
-        visual("slicer", 650, y, 300, 70, {"Values": [("col", "dim_category", "category_name")]}, "Category", objects=dropdown),
-        visual("slicer", 965, y, 295, 70, {"Values": [("col", "dim_sentiment", "sentiment_label")]}, "Sentiment", objects=dropdown),
+        visual("slicer", 20, y, 300, 80, {"Values": [("col", "dim_date", "year")]}, "Year", objects=dropdown),
+        visual("slicer", 335, y, 300, 80, {"Values": [("col", "dim_product", "product_name")]}, "Product", objects=dropdown),
+        visual("slicer", 650, y, 300, 80, {"Values": [("col", "dim_category", "category_name")]}, "Category", objects=dropdown),
+        visual("slicer", 965, y, 295, 80, {"Values": [("col", "dim_sentiment", "sentiment_label")]}, "Sentiment", objects=dropdown),
     ]
 
 
-def card(x, y, measure, title, w=150):
-    return visual("card", x, y, w, 95, {"Values": [("m", F, measure)]}, title)
+def card(x, y, measure, title, w=150, dark=False):
+    objs = {"categoryLabels": [{"properties": {"show": lit("false")}}],
+            "labels": [{"properties": {"fontSize": lit("20D")}}]}
+    return visual("card", x, y, w, 92, {"Values": [("m", F, measure)]}, title, dark=dark, objects=objs)
 
 
 def build_report() -> dict:
     sent = ("col", "dim_sentiment", "sentiment_label")
     total = ("m", F, "Total Reviews")
-    p1 = [textbox(20, 8, 900, 45, "Customer Feedback Analytics - AI sentiment (cardiffnlp RoBERTa)")]
-    p1 += slicers(55)
+    sub = "Amazon Reviews 2023 · Magazine Subscriptions · sentiment by cardiffnlp RoBERTa"
+    p1 = header("Customer Feedback Analytics", sub) + slicers(76)
     kpis = [("Total Reviews", "Total reviews"), ("Positive Reviews", "Positive"), ("Negative Reviews", "Negative"),
             ("Neutral Reviews", "Neutral"), ("Positive %", "Positive %"), ("Negative %", "Negative %"),
-            ("Neutral %", "Neutral %"), ("Average Rating", "Avg rating"), ("Average Confidence", "Avg confidence")]
+            ("Neutral %", "Neutral %"), ("Average Rating", "Avg rating"), ("Average Confidence", "Confidence")]
     for i, (m, t) in enumerate(kpis):
-        p1.append(card(20 + i * 139, 135, m, t, w=131))
+        p1.append(card(20 + i * 139, 168, m, t, w=131, dark=(i == 0)))
     p1 += [
-        visual("donutChart", 20, 240, 400, 470, {"Category": [sent], "Y": [total]}, "Sentiment distribution"),
-        visual("lineChart", 435, 240, 825, 470,
+        visual("donutChart", 20, 274, 400, 430, {"Category": [sent], "Y": [total]}, "Sentiment distribution",
+               colors_by_sentiment=True),
+        visual("lineChart", 435, 274, 825, 430,
                {"Category": [("col", "dim_date", "year")], "Y": [total], "Series": [sent]},
-               "Sentiment trend over time (review year)", order_by=("col", "dim_date", "year", 1)),
+               "Compare sentiment over time (review year)", order_by=("col", "dim_date", "year", 1), dark=True,
+               colors_by_sentiment=True),
     ]
-    p2 = [textbox(20, 8, 900, 45, "Products & categories")]
-    p2 += slicers(55)
+    p2 = header("Products & Categories", sub) + slicers(76)
     p2 += [
-        visual("barChart", 20, 135, 610, 285, {"Category": [("col", "dim_category", "category_name")], "Y": [total], "Series": [sent]},
-               "Reviews by category", order_by=("m", F, "Total Reviews", 2)),
-        visual("clusteredBarChart", 650, 135, 610, 285, {"Category": [("col", "dim_category", "category_name")],
+        visual("barChart", 20, 168, 610, 258, {"Category": [("col", "dim_category", "category_name")], "Y": [total], "Series": [sent]},
+               "Reviews by category", order_by=("m", F, "Total Reviews", 2), colors_by_sentiment=True),
+        visual("clusteredBarChart", 650, 168, 610, 258, {"Category": [("col", "dim_category", "category_name")],
                "Y": [("m", F, "Negative %")]}, "Categories with the highest negative review rate",
-               order_by=("m", F, "Negative %", 2)),
-        visual("barChart", 20, 430, 610, 280, {"Category": [("col", "dim_product", "product_name")], "Y": [total], "Series": [sent]},
-               "Reviews by product (top products)", order_by=("m", F, "Total Reviews", 2)),
-        visual("tableEx", 650, 430, 610, 280, {"Values": [("col", "dim_product", "product_name"),
+               order_by=("m", F, "Negative %", 2),
+               objects={"dataPoint": [{"properties": {"fill": color(TEAL)}}]}),
+        visual("barChart", 20, 436, 610, 268, {"Category": [("col", "dim_product", "product_name")], "Y": [total], "Series": [sent]},
+               "Reviews by product (top products)", order_by=("m", F, "Total Reviews", 2), dark=True,
+               colors_by_sentiment=True),
+        visual("tableEx", 650, 436, 610, 268, {"Values": [("col", "dim_product", "product_name"),
                ("m", F, "Negative Rate (min 10 reviews)"), ("m", F, "Negative Reviews"), ("m", F, "Total Reviews"),
                ("m", F, "Average Rating")]}, "Products with the highest negative review rate (>= 10 reviews)",
-               order_by=("m", F, "Negative Rate (min 10 reviews)", 2)),
+               order_by=("m", F, "Negative Rate (min 10 reviews)", 2),
+               objects={"columnWidth": [
+                   {"properties": {"value": lit(f"{w}D")}, "selector": {"metadata": m}}
+                   for m, w in (("dim_product.product_name", 230), (f"{F}.Negative Rate (min 10 reviews)", 88),
+                                (f"{F}.Negative Reviews", 76), (f"{F}.Total Reviews", 76), (f"{F}.Average Rating", 80))]}),
     ]
+    page_cfg = json.dumps({"objects": {
+        "background": [{"properties": {"color": color(PAGE_BG), "transparency": lit("0D")}}],
+        "outspace": [{"properties": {"color": color(OUTSPACE), "transparency": lit("0D")}}]}})
     sections = []
     for i, (disp, vcs) in enumerate((("Overview", p1), ("Products & Categories", p2))):
         sections.append({"name": f"ReportSection{i}", "displayName": disp, "displayOption": 1, "width": 1280,
-                         "height": 720, "config": "{}", "filters": "[]", "ordinal": i, "visualContainers": vcs})
-    config = {"version": "5.43", "themeCollection": {"baseTheme": {"name": "CY24SU06", "version": "5.55", "type": 2}},
+                         "height": 720, "config": page_cfg, "filters": "[]", "ordinal": i, "visualContainers": vcs})
+    config = {"version": "5.43",
+              "themeCollection": {"baseTheme": {"name": "CY24SU06", "version": "5.55", "type": 2},
+                                  "customTheme": {"name": THEME_NAME, "version": "5.55", "type": 1}},
               "activeSectionIndex": 0, "defaultDrillFilterOtherVisuals": True,
               "settings": {"useStylableVisualContainerHeader": True, "exportDataMode": 1}}
     return {"config": json.dumps(config), "layoutOptimization": 0, "sections": sections, "filters": "[]",
-            "resourcePackages": [{"resourcePackage": {"name": "SharedResources", "type": 2, "items": [
-                {"type": 202, "path": "BaseThemes/CY24SU06.json", "name": "CY24SU06"}], "disabled": False}}]}
+            "resourcePackages": [
+                {"resourcePackage": {"name": "SharedResources", "type": 2, "items": [
+                    {"type": 202, "path": "BaseThemes/CY24SU06.json", "name": "CY24SU06"}], "disabled": False}},
+                {"resourcePackage": {"name": "RegisteredResources", "type": 1, "items": [
+                    {"type": 202, "path": f"{THEME_NAME}.json", "name": THEME_NAME},
+                    {"type": 100, "path": LOGO_NAME, "name": LOGO_NAME}], "disabled": False}}]}
+
+
+def write_resources(report_dir: Path) -> None:
+    res = report_dir / "StaticResources" / "RegisteredResources"
+    res.mkdir(parents=True, exist_ok=True)
+    (res / f"{THEME_NAME}.json").write_text(json.dumps(build_theme(), indent=2), encoding="utf-8")
+    write_logo(res / LOGO_NAME)
+    # standalone copy so the theme can also be applied by hand: View > Themes > Browse for themes
+    (HERE / f"{THEME_NAME}.json").write_text(json.dumps(build_theme(), indent=2), encoding="utf-8")
 
 
 def main():
@@ -233,6 +413,7 @@ def main():
     (sm / "model.bim").write_text(json.dumps(build_model(args.server, args.database), indent=2), encoding="utf-8")
     (sm / "definition.pbism").write_text(json.dumps({"version": "4.0", "settings": {}}, indent=2), encoding="utf-8")
     (rp / "report.json").write_text(json.dumps(build_report(), indent=2), encoding="utf-8")
+    write_resources(rp)
     (rp / "definition.pbir").write_text(json.dumps({"version": "4.0", "datasetReference": {
         "byPath": {"path": f"../{NAME}.SemanticModel"}}}, indent=2), encoding="utf-8")
     (HERE / f"{NAME}.pbip").write_text(json.dumps({"version": "1.0", "artifacts": [
