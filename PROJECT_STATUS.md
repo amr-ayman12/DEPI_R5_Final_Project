@@ -24,6 +24,13 @@
 - اتصلح bug في scripts\_common.ps1: الـ Start Project كان بيقف لو Docker مقفول بدل ما يفتحه.
 - اتعمل docs\client_demo_checklist.md لعرض الكلاينت.
 
+## تصميم الداشبورد الجديد (2026-12-03)
+- داشبورد Streamlit اتعمل بتصميم الـ cards (هيدر كحلي فيه لوجو AWS، كروت بيضا وكحلي، ألوان teal) زي الصورة المرجعية.
+- 4 صفحات من الهيدر: Dashboard / Products / Data Quality / Reviews، وأزرار سنين (All/2021/2022/2023)، وزرار Filters.
+- اتجرّب كله في المتصفح: 0 أخطاء، الفلاتر والسنين شغالين. صور: `reports\screenshots\streamlit_new_design_*.jpg`.
+- اللوجو: `dashboard\assets\aws_logo.svg` (مرسوم SVG بسيط، مش الملف الرسمي).
+- ملاحظة: بعد أي تعديل في `dashboard\app.py` لازم `docker compose restart dashboard`.
+
 ## الداتا الموجودة دلوقتي
 - البروفايل: **full** (كل الـ 71,497 سطر) — مكتوب في `.env` (`DATA_PROFILE=full`).
 - آخر سحب: تاريخ **2026-11-07** سحب كل الداتا. أي run جديد هيلاقي 0 تعليق جديد (طبيعي).
