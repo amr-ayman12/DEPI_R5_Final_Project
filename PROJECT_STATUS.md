@@ -17,7 +17,12 @@
 | Airflow schedule | **يدوي بس** (`schedule=None`) — مش بيشتغل لوحده |
 | Desktop shortcuts | ✅ 21 شورتكت في فولدر "Customer Feedback Pipeline" |
 | الـ ZIP | ✅ `C:\Users\Marwan\Downloads\project_depi\feedback-pipeline_delivery.zip` |
-| GitHub | ❌ ما اتلمسش (الـ push متعطل). كل الـ commits محلية على branch `local-integration` |
+| GitHub | ✅ اترفع على `main` يوم 2026-11-28 (commit `072a59a`) من غير ما يتمسح أي ملف قديم |
+
+## آخر تجربة (2026-12-02/03)
+- اتشغّل كل حاجة من الأول: الخدمات كلها شغالة، 58/58 test نجحوا، الـ pipeline نجح من Airflow في 1.2 دقيقة (0 تعليق جديد — طبيعي)، Streamlit فيه 4 تبويبات و7 رسومات و0 أخطاء والفلاتر شغالة، وPower BI اتعمله Refresh من غير أخطاء.
+- اتصلح bug في scripts\_common.ps1: الـ Start Project كان بيقف لو Docker مقفول بدل ما يفتحه.
+- اتعمل docs\client_demo_checklist.md لعرض الكلاينت.
 
 ## الداتا الموجودة دلوقتي
 - البروفايل: **full** (كل الـ 71,497 سطر) — مكتوب في `.env` (`DATA_PROFILE=full`).

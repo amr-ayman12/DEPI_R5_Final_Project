@@ -34,8 +34,12 @@ function Find-DockerDesktop {
 }
 
 function Test-DockerEngine {
-    $null = & docker info --format "{{.ServerVersion}}" 2>$null
-    return ($LASTEXITCODE -eq 0)
+    # PowerShell 5.1 turns native stderr into a terminating error under "Stop"; probe with "Continue".
+    $old = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+    try { $null = & docker info --format "{{.ServerVersion}}" 2>$null; $ok = ($LASTEXITCODE -eq 0) }
+    catch { $ok = $false }
+    finally { $ErrorActionPreference = $old }
+    return $ok
 }
 
 function Ensure-DockerEngine([int]$timeoutSec = 180) {
