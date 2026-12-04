@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import os
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -100,17 +101,48 @@ st.markdown(f"""
 
 
 # ------------------------------------------------------------------ data access
+# Live mode reads the PostgreSQL warehouse. When it is not reachable (e.g. Streamlit Community
+# Cloud) and dashboard/snapshot/ exists, the same SQL runs on DuckDB over a Parquet export of the
+# warehouse tables (dashboard/export_snapshot.py). DASHBOARD_DATA=postgres|snapshot forces a mode.
+SNAPSHOT_DIR = Path(__file__).parent / "snapshot"
+
+
 @st.cache_resource
-def engine():
-    url = (f"postgresql+psycopg2://{os.environ.get('PG_USER', 'airflow')}:{os.environ.get('PG_PASSWORD', 'airflow')}"
-           f"@{os.environ.get('PG_HOST', 'localhost')}:{os.environ.get('PG_PORT', '5432')}/{os.environ.get('ANALYTICS_DB', 'feedback')}")
-    return create_engine(url, pool_pre_ping=True)
+def backend():
+    mode = os.environ.get("DASHBOARD_DATA", "auto")
+    if mode != "snapshot":
+        url = (f"postgresql+psycopg2://{os.environ.get('PG_USER', 'airflow')}:{os.environ.get('PG_PASSWORD', 'airflow')}"
+               f"@{os.environ.get('PG_HOST', 'localhost')}:{os.environ.get('PG_PORT', '5432')}/{os.environ.get('ANALYTICS_DB', 'feedback')}")
+        eng = create_engine(url, pool_pre_ping=True, connect_args={"connect_timeout": 3})
+        try:
+            with eng.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            return "postgres", eng
+        except Exception:  # noqa: BLE001
+            if mode == "postgres" or not SNAPSHOT_DIR.is_dir():
+                return "postgres", eng  # the guard below shows the connection error
+    import duckdb
+    con = duckdb.connect()
+    for f in sorted(SNAPSHOT_DIR.glob("*.parquet")):
+        schema, table = f.stem.split(".", 1)
+        con.execute(f"CREATE SCHEMA IF NOT EXISTS {schema}")
+        con.execute(f"CREATE TABLE {schema}.{table} AS SELECT * FROM read_parquet('{f.as_posix()}')")
+    return "snapshot", con
 
 
 @st.cache_data(ttl=60, show_spinner=False)
 def q(sql: str, params: dict | None = None) -> pd.DataFrame:
-    with engine().connect() as conn:
-        return pd.read_sql(text(sql), conn, params=params or {})
+    kind, be = backend()
+    if kind == "postgres":
+        with be.connect() as conn:
+            return pd.read_sql(text(sql), conn, params=params or {})
+    duck_sql = re.sub(r"(?<!:):([A-Za-z_]\w*)", r"$\1", sql)  # :name -> $name (leaves ::casts alone)
+    return be.cursor().execute(duck_sql, params or {}).df()
+
+
+DATA_MODE = backend()[0]
+SNAPSHOT_DATE = ((SNAPSHOT_DIR / "SNAPSHOT_DATE.txt").read_text(encoding="utf-8").strip()
+                 if DATA_MODE == "snapshot" and (SNAPSHOT_DIR / "SNAPSHOT_DATE.txt").exists() else "")
 
 
 BASE = """FROM dw.fact_customer_feedback f
@@ -431,4 +463,6 @@ with frame:
             except Exception:  # noqa: BLE001
                 pass
 
-st.markdown(f"<div class='foot'>{total:,} reviews in selection · PostgreSQL warehouse · refreshes every 60 s</div>", unsafe_allow_html=True)
+source_note = ("PostgreSQL warehouse · refreshes every 60 s" if DATA_MODE == "postgres"
+               else f"warehouse snapshot{' of ' + SNAPSHOT_DATE if SNAPSHOT_DATE else ''} · read-only demo")
+st.markdown(f"<div class='foot'>{total:,} reviews in selection · {source_note}</div>", unsafe_allow_html=True)
